@@ -1,0 +1,85 @@
+"use client"
+
+import { useEffect, type ReactNode } from "react"
+import { X } from "lucide-react"
+import { cn } from "../utils"
+
+interface DialogProps {
+  open: boolean
+  onClose: () => void
+  children: ReactNode
+}
+
+export function Dialog({ open, onClose, children }: DialogProps) {
+  useEffect(() => {
+    if (!open) return
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose()
+    }
+    document.addEventListener("keydown", onKey)
+    return () => document.removeEventListener("keydown", onKey)
+  }, [open, onClose])
+
+  if (!open) return null
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center"
+      style={{ backgroundColor: "rgba(0,0,0,0.4)" }}
+    >
+      {children}
+    </div>
+  )
+}
+
+interface DialogPanelProps {
+  children: ReactNode
+  className?: string
+  width?: string
+  height?: string
+}
+
+export function DialogPanel({ children, className, width = "500px", height }: DialogPanelProps) {
+  return (
+    <div
+      className={cn("flex flex-col rounded-lg shadow-2xl max-w-[95vw]", className)}
+      style={{ backgroundColor: "#ffffff", width, height }}
+      onClick={(e) => e.stopPropagation()}
+    >
+      {children}
+    </div>
+  )
+}
+
+export function DialogHeader({ children, onClose }: { children: ReactNode; onClose?: () => void }) {
+  return (
+    <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 shrink-0">
+      <h2 className="text-base font-semibold text-gray-900">{children}</h2>
+      {onClose && (
+        <button
+          type="button"
+          onClick={onClose}
+          className="inline-flex items-center justify-center rounded p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#1B5FAD]"
+        >
+          <X className="size-4" />
+        </button>
+      )}
+    </div>
+  )
+}
+
+export function DialogBody({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cn("flex-1 overflow-y-auto min-h-0", className)}>
+      {children}
+    </div>
+  )
+}
+
+export function DialogFooter({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cn("px-5 py-3 border-t border-gray-200 flex items-center justify-end gap-2 shrink-0", className)}>
+      {children}
+    </div>
+  )
+}

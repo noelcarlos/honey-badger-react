@@ -1,0 +1,35 @@
+name: Build and Publish honey-badger-react
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    # Igual que en nclab/maven-publish.yml: sin esto GITHUB_TOKEN llega con permisos de solo
+    # lectura (default de Actions desde 2023) y "npm publish" contra GitHub Packages falla con
+    # 403 aunque el build entero haya ido bien.
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@noelcarlos'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build and publish
+        run: yarn publish --non-interactive
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
