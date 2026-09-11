@@ -20,6 +20,8 @@ export {
   SelectScrollDownButton,
 } from "./primitives/select"
 export { Dialog, DialogPanel, DialogHeader, DialogBody, DialogFooter } from "./primitives/dialog"
+export { Menu, MenuTrigger, MenuContent, MenuItem } from "./primitives/menu"
+export { Slider } from "./primitives/slider"
 export { Separator } from "./primitives/separator"
 export { Tooltip } from "./primitives/tooltip"
 export type { TooltipProps } from "./primitives/tooltip"
