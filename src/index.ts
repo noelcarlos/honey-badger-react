@@ -5,6 +5,13 @@ export { Badge, badgeVariants } from "./primitives/badge"
 export { Button, buttonVariants } from "./primitives/button"
 export { Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent } from "./primitives/card"
 export { ComboboxInput } from "./primitives/combobox-input"
+export {
+  Combobox,
+  ComboboxSearchInput,
+  ComboboxPopup,
+  ComboboxList,
+  ComboboxItem,
+} from "./primitives/combobox"
 export { Input } from "./primitives/input"
 export { Label } from "./primitives/label"
 export {
