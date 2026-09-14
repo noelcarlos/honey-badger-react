@@ -28,6 +28,12 @@ interface ComboboxFieldProps<TFieldValues extends FieldValues> {
   className?: string
   "data-testid"?: string
   showErrorOn?: ShowErrorOn
+  /** Se dispara con el texto de busqueda en cada tecleo -- ademas del filtrado propio del
+   * componente (que solo filtra la lista de `options` ya cargada), para paginas que necesitan
+   * refinar la busqueda contra el backend mientras el usuario escribe (options cambia por props
+   * a medida que llegan mas resultados). Sin esto, un consumidor con busqueda server-side no tiene
+   * forma de saber que se esta escribiendo. */
+  onInputChange?: (query: string) => void
 }
 
 const popupClass = cn(
@@ -57,6 +63,7 @@ export function ComboboxField<TFieldValues extends FieldValues>({
   className,
   "data-testid": dataTestId,
   showErrorOn = "change",
+  onInputChange,
 }: ComboboxFieldProps<TFieldValues>): ReactNode {
   const { control, formState } = useFormContext<TFieldValues>()
   const { field, fieldState: { error, isTouched, isDirty } } = useController({ name, control })
@@ -91,8 +98,12 @@ export function ComboboxField<TFieldValues extends FieldValues>({
         value={selectedOption}
         onValueChange={(opt) => field.onChange((opt as ComboboxOption | null)?.value ?? null)}
         onInputValueChange={(val, details) => {
-          if (details.reason === "input-change") setQuery(val)
-          else setQuery("")
+          if (details.reason === "input-change") {
+            setQuery(val)
+            onInputChange?.(val)
+          } else {
+            setQuery("")
+          }
         }}
         items={options}
         filteredItems={filtered}
