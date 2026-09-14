@@ -66,8 +66,12 @@ export function SliderField<TFieldValues extends FieldValues>({
 
   return (
     <div className={cn("flex flex-col gap-2", className)}>
+      {/* Sin className propio: se deja que <Label> resuelva su propio tamano/color segun el
+          variant (ver primitives/label.tsx) -- un className explicito aqui pisaba ese contexto
+          y el label de un slider se quedaba siempre en el modo "underline" antiguo por mucho que
+          el resto de la app usara "bordered". */}
       {label && (
-        <Label htmlFor={name} className="text-xs font-normal text-muted-foreground">{label}</Label>
+        <Label htmlFor={name}>{label}</Label>
       )}
       <Input
         id={name}

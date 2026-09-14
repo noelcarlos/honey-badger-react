@@ -28,7 +28,7 @@ function Textarea({ className, variant, ...props }: TextareaProps) {
           "aria-invalid:border-b-2 aria-invalid:border-b-destructive",
         ],
         resolvedVariant === "bordered" && [
-          "px-3 py-2 text-base font-normal",
+          "px-3 py-2 text-base font-medium",
           "border border-input rounded bg-white",
           "focus-visible:border-[#1B5FAD] focus-visible:ring-2 focus-visible:ring-[#1B5FAD]/20",
           "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",

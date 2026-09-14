@@ -32,7 +32,7 @@ function Input({ className, type, variant, ...props }: InputProps) {
           // Bug real reportado: "bordered" ya daba una caja con espacio de sobra, pero el texto
           // de dentro seguia en el mismo `text-sm` (14px) heredado de la base -- se desaprovechaba
           // el propio espacio que el variant existe para dar. `text-base` (16px) explicito.
-          "px-3 py-2 text-base font-normal",
+          "px-3 py-2 text-base font-medium",
           "border border-input rounded bg-white",
           "focus-visible:border-[#1B5FAD] focus-visible:ring-2 focus-visible:ring-[#1B5FAD]/20",
           "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",

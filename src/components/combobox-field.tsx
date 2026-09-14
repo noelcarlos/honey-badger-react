@@ -134,7 +134,7 @@ export function ComboboxField<TFieldValues extends FieldValues>({
                 shouldShowError ? "border-b-2 border-b-destructive" : "border-input",
               ],
               resolvedVariant === "bordered" && [
-                "bg-white px-3 py-2 font-normal text-base",
+                "bg-white px-3 py-2 font-medium text-base",
                 "border rounded",
                 "focus-visible:border-[#1B5FAD] focus-visible:ring-2 focus-visible:ring-[#1B5FAD]/20",
                 shouldShowError ? "border-destructive ring-2 ring-destructive/20" : "border-input",
