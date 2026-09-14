@@ -22,6 +22,10 @@ interface InputFieldProps<TFieldValues extends FieldValues> {
    * `onChange` de react-hook-form -- p.ej. `parse={(v) => Number(v)}` en un input numerico de una
    * calculadora, donde react-hook-form debe guardar un `number`, no el string que da el <input>. */
   parse?: (rawValue: string) => unknown
+  /** Efecto secundario que se dispara ADEMAS de actualizar react-hook-form (no en su lugar) --
+   * recibe el valor crudo del DOM, antes de `parse`. Para paginas que necesitan reaccionar a un
+   * campo cambiando otro (p.ej. una calculadora recalculando un total). */
+  onChange?: (rawValue: string) => void
 }
 
 export function InputField<TFieldValues extends FieldValues>({
@@ -37,6 +41,7 @@ export function InputField<TFieldValues extends FieldValues>({
   "data-testid": dataTestId,
   showErrorOn,
   parse,
+  onChange,
 }: InputFieldProps<TFieldValues>): ReactNode {
   return (
     <Field<TFieldValues>
@@ -50,7 +55,10 @@ export function InputField<TFieldValues extends FieldValues>({
       render={(field, meta) => (
         <Input
           {...field}
-          onChange={(e) => field.onChange(parse ? parse(e.target.value) : e.target.value)}
+          onChange={(e) => {
+            field.onChange(parse ? parse(e.target.value) : e.target.value)
+            onChange?.(e.target.value)
+          }}
           type={type}
           variant={variant}
           placeholder={placeholder}

@@ -28,6 +28,9 @@ interface SelectFieldProps<TFieldValues extends FieldValues> {
   wrapperClassName?: string
   "data-testid"?: string
   showErrorOn?: ShowErrorOn
+  /** Efecto secundario que se dispara ADEMAS de actualizar react-hook-form -- p.ej. una pagina que
+   * copia otros 2 campos cuando este selector cambia (ver login.js/testUser). */
+  onChange?: (value: string | null) => void
 }
 
 export function SelectField<TFieldValues extends FieldValues>({
@@ -42,6 +45,7 @@ export function SelectField<TFieldValues extends FieldValues>({
   wrapperClassName,
   "data-testid": dataTestId,
   showErrorOn,
+  onChange,
 }: SelectFieldProps<TFieldValues>): ReactNode {
   return (
     <Field<TFieldValues>
@@ -55,7 +59,10 @@ export function SelectField<TFieldValues extends FieldValues>({
       render={(field, meta) => (
         <Select
           value={(field.value as string | null | undefined) ?? null}
-          onValueChange={(val) => field.onChange(val)}
+          onValueChange={(val) => {
+            field.onChange(val)
+            onChange?.(val)
+          }}
           items={options}
         >
           <SelectTrigger variant={variant} className={className} data-testid={meta["data-testid"]}>

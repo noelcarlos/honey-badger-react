@@ -1,6 +1,6 @@
 {
   "name": "@noelcarlos/honey-badger-react",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Noel Carlos shared React component library (Tailwind + base-ui primitives).",
   "license": "UNLICENSED",
   "type": "module",
