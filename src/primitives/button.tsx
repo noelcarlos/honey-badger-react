@@ -9,6 +9,14 @@ const buttonVariants = cva(
     "text-sm font-medium",
     "whitespace-nowrap select-none cursor-pointer",
     "rounded-md",
+    // Bug real reportado por un consumidor (mbigblue-web): cuando `render` sustituye el `<button>`
+    // por un `<a>` (p.ej. `render={<NextLink href={...} />}`, un boton-enlace), el navegador le
+    // pone el subrayado por defecto de un enlace -- ninguna clase de `buttonVariants` lo quitaba,
+    // asi que TODO boton-enlace de cualquier variante salia subrayado. Va en la base (no en cada
+    // variant) porque afecta a cualquier variante que se use como `render={<a/>}`, no a una en
+    // concreto; el variant "link" (que SI quiere subrayado) lo reafirma mas abajo, y `cn()` (twMerge
+    // real) resuelve el conflicto a favor de esa clase mas especifica por venir despues.
+    "no-underline",
     "transition-[background-color,border-color,color,box-shadow] duration-150 ease-in-out",
     "outline-none focus-visible:ring-2 focus-visible:ring-ring",
     "disabled:pointer-events-none disabled:opacity-40",
