@@ -129,8 +129,9 @@ export function MultiSelectField<TFieldValues extends FieldValues>({
                 aria-invalid={shouldShowError}
                 data-testid={dataTestId}
                 className={cn(
-                  "min-w-24 flex-1 bg-transparent py-1",
-                  "text-sm font-semibold text-foreground outline-none",
+                  "min-w-24 flex-1 bg-transparent py-1 outline-none",
+                  resolvedVariant === "bordered" ? "text-base font-normal" : "text-sm font-semibold",
+                  "text-foreground",
                   "placeholder:font-normal placeholder:text-muted-foreground/50",
                 )}
               />
