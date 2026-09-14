@@ -14,6 +14,7 @@ import { shouldShowFieldError, type ShowErrorOn } from "./forms/field"
 interface ComboboxOption {
   value: string
   label: string
+  description?: string
 }
 
 interface ComboboxFieldProps<TFieldValues extends FieldValues> {
@@ -127,7 +128,12 @@ export function ComboboxField<TFieldValues extends FieldValues>({
               <Combobox.List className="p-1">
                 {filtered.map((opt) => (
                   <Combobox.Item key={opt.value} value={opt} className={itemClass}>
-                    <span className="flex-1">{opt.label}</span>
+                    <span className="flex flex-1 flex-col">
+                      <span>{opt.label}</span>
+                      {opt.description && (
+                        <span className="text-xs text-muted-foreground">{opt.description}</span>
+                      )}
+                    </span>
                     <Combobox.ItemIndicator className="pointer-events-none absolute right-2 flex size-4 items-center justify-center">
                       <CheckIcon className="size-3.5" />
                     </Combobox.ItemIndicator>
