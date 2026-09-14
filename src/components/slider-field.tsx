@@ -67,9 +67,10 @@ export function SliderField<TFieldValues extends FieldValues>({
   return (
     <div className={cn("flex flex-col gap-2", className)}>
       {label && (
-        <Label className="text-xs font-normal text-muted-foreground">{label}</Label>
+        <Label htmlFor={name} className="text-xs font-normal text-muted-foreground">{label}</Label>
       )}
       <Input
+        id={name}
         variant={variant}
         placeholder={placeholder}
         data-testid={dataTestId}

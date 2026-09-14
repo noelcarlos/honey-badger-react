@@ -45,6 +45,11 @@ interface FieldRenderMeta {
    * (InputField, SelectField...) lo reenvíe al elemento interactivo real (el <input>, el trigger
    * del <select>...) -- Playwright/Vitest apuntan a ESE nodo, no al <div> contenedor. */
   "data-testid"?: string
+  /** El propio `name` del campo, para que el `*Field` concreto le ponga `id={meta.id}` al
+   * elemento interactivo real -- sin esto, el `<Label>` no tiene ningun `htmlFor` que lo asocie
+   * con nada, y `getByLabel(...)` (Playwright/Testing Library, busqueda por nombre accesible) no
+   * encuentra el campo. Bug real encontrado migrando mbigblue-web (e2e de apartments.spec.js). */
+  id: string
 }
 
 interface FieldProps<TFieldValues extends FieldValues> {
@@ -94,13 +99,14 @@ export function Field<TFieldValues extends FieldValues>({
   return (
     <div className={cn("flex flex-col gap-1.5", wrapperClassName ?? className)}>
       <Label
+        htmlFor={name}
         className={cn(
           required && "after:ml-0.5 after:text-destructive after:content-['*']"
         )}
       >
         {label}
       </Label>
-      {render(field, { "data-testid": dataTestId })}
+      {render(field, { "data-testid": dataTestId, id: name })}
       {description && !shouldShowError && (
         <p className="text-xs text-muted-foreground">{description}</p>
       )}

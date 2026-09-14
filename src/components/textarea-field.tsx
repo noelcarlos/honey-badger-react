@@ -51,6 +51,7 @@ export function TextareaField<TFieldValues extends FieldValues>({
       render={(field, meta) => (
         <Textarea
           {...field}
+          id={meta.id}
           onChange={(e) => {
             field.onChange(parse ? parse(e.target.value) : e.target.value)
             onChange?.(e.target.value)

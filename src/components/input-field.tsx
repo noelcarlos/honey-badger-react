@@ -57,6 +57,7 @@ export function InputField<TFieldValues extends FieldValues>({
       render={(field, meta) => (
         <Input
           {...field}
+          id={meta.id}
           onChange={(e) => {
             field.onChange(parse ? parse(e.target.value) : e.target.value)
             onChange?.(e.target.value)

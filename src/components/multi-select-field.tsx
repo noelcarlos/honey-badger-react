@@ -77,7 +77,7 @@ export function MultiSelectField<TFieldValues extends FieldValues>({
 
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <Label className={cn(required && "after:ml-0.5 after:text-destructive after:content-['*']")}>
+      <Label htmlFor={name} className={cn(required && "after:ml-0.5 after:text-destructive after:content-['*']")}>
         {label}
       </Label>
 
@@ -111,6 +111,7 @@ export function MultiSelectField<TFieldValues extends FieldValues>({
             ))}
             <div className="relative flex flex-1 items-center">
               <Combobox.Input
+                id={name}
                 placeholder={selected.length === 0 ? placeholder : undefined}
                 aria-invalid={shouldShowError}
                 data-testid={dataTestId}

@@ -88,7 +88,7 @@ export function SelectField<TFieldValues extends FieldValues>({
               onChange?.(e.target.value)
             }}
           />
-          <SelectTrigger variant={variant} className={className}>
+          <SelectTrigger id={meta.id} variant={variant} className={className}>
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
           <SelectContent>
