@@ -1,4 +1,6 @@
 export { cn } from "./utils"
+export { FieldDefaultsProvider } from "./field-defaults"
+export type { FieldVariant } from "./field-defaults"
 
 // Primitives
 export { Badge, badgeVariants } from "./primitives/badge"

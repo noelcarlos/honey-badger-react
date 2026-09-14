@@ -1,29 +1,34 @@
 import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cn } from "../utils"
+import { useFieldVariantDefault } from "../field-defaults"
 
 interface InputProps extends React.ComponentProps<"input"> {
   variant?: "underline" | "bordered"
 }
 
-function Input({ className, type, variant = "underline", ...props }: InputProps) {
+function Input({ className, type, variant, ...props }: InputProps) {
+  // El hook se llama siempre, incondicional (regla de React) -- `??` no debe decidir si se llama,
+  // solo que valor prevalece despues de llamarlo.
+  const defaultVariant = useFieldVariantDefault()
+  const resolvedVariant = variant ?? defaultVariant ?? "underline"
   return (
     <InputPrimitive
       type={type}
       data-slot="input"
-      data-variant={variant}
+      data-variant={resolvedVariant}
       className={cn(
         "h-10 w-full min-w-0 bg-transparent text-sm text-foreground",
         "outline-none transition-colors duration-150",
         "placeholder:font-normal placeholder:text-muted-foreground",
         "disabled:pointer-events-none disabled:opacity-40",
-        variant === "underline" && [
+        resolvedVariant === "underline" && [
           "px-0 py-1 font-semibold",
           "border-0 border-b border-input rounded-none",
           "focus-visible:border-b-2 focus-visible:border-b-[#007AB3] focus-visible:ring-0",
           "aria-invalid:border-b-2 aria-invalid:border-b-destructive",
         ],
-        variant === "bordered" && [
+        resolvedVariant === "bordered" && [
           "px-3 py-2 font-normal",
           "border border-input rounded bg-white",
           "focus-visible:border-[#1B5FAD] focus-visible:ring-2 focus-visible:ring-[#1B5FAD]/20",

@@ -10,6 +10,7 @@ import { cn } from "../utils"
 import { Label } from "../primitives/label"
 import { ErrorMessage } from "./error-message"
 import { shouldShowFieldError, type ShowErrorOn } from "./forms/field"
+import { useFieldVariantDefault } from "../field-defaults"
 
 interface ComboboxOption {
   value: string
@@ -28,6 +29,7 @@ interface ComboboxFieldProps<TFieldValues extends FieldValues> {
   className?: string
   "data-testid"?: string
   showErrorOn?: ShowErrorOn
+  variant?: "underline" | "bordered"
   /** Se dispara con el texto de busqueda en cada tecleo -- ademas del filtrado propio del
    * componente (que solo filtra la lista de `options` ya cargada), para paginas que necesitan
    * refinar la busqueda contra el backend mientras el usuario escribe (options cambia por props
@@ -63,10 +65,13 @@ export function ComboboxField<TFieldValues extends FieldValues>({
   className,
   "data-testid": dataTestId,
   showErrorOn = "change",
+  variant,
   onInputChange,
 }: ComboboxFieldProps<TFieldValues>): ReactNode {
   const { control, formState } = useFormContext<TFieldValues>()
   const { field, fieldState: { error, isTouched, isDirty } } = useController({ name, control })
+  const defaultVariant = useFieldVariantDefault()
+  const resolvedVariant = variant ?? defaultVariant ?? "underline"
 
   const shouldShowError = shouldShowFieldError(
     !!error,
@@ -119,17 +124,24 @@ export function ComboboxField<TFieldValues extends FieldValues>({
             aria-invalid={shouldShowError}
             data-testid={dataTestId}
             className={cn(
-              "h-10 w-full min-w-0 bg-transparent px-0 py-1 pr-8",
-              "text-base font-semibold text-foreground",
-              "border-0 border-b rounded-none outline-none",
+              "h-10 w-full min-w-0 pr-8 outline-none transition-colors duration-150",
               "placeholder:font-normal placeholder:text-muted-foreground/50",
-              "transition-colors duration-150",
-              "focus-visible:border-b-2 focus-visible:border-b-[#007AB3] focus-visible:ring-0",
               "disabled:pointer-events-none disabled:opacity-40",
-              shouldShowError ? "border-b-2 border-b-destructive" : "border-input",
+              resolvedVariant === "underline" && [
+                "bg-transparent px-0 py-1 font-semibold text-base",
+                "border-0 border-b rounded-none",
+                "focus-visible:border-b-2 focus-visible:border-b-[#007AB3] focus-visible:ring-0",
+                shouldShowError ? "border-b-2 border-b-destructive" : "border-input",
+              ],
+              resolvedVariant === "bordered" && [
+                "bg-white px-3 py-2 font-normal text-sm",
+                "border rounded",
+                "focus-visible:border-[#1B5FAD] focus-visible:ring-2 focus-visible:ring-[#1B5FAD]/20",
+                shouldShowError ? "border-destructive ring-2 ring-destructive/20" : "border-input",
+              ],
             )}
           />
-          <Combobox.Icon className="pointer-events-none absolute right-0 flex size-4 items-center justify-center text-muted-foreground">
+          <Combobox.Icon className="pointer-events-none absolute right-2 flex size-4 items-center justify-center text-muted-foreground">
             <ChevronDownIcon className="size-4" />
           </Combobox.Icon>
         </div>

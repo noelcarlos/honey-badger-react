@@ -1,27 +1,33 @@
 import * as React from "react"
 import { cn } from "../utils"
+import { useFieldVariantDefault } from "../field-defaults"
 
 interface TextareaProps extends React.ComponentProps<"textarea"> {
   variant?: "underline" | "bordered"
 }
 
-function Textarea({ className, variant = "bordered", ...props }: TextareaProps) {
+function Textarea({ className, variant, ...props }: TextareaProps) {
+  const defaultVariant = useFieldVariantDefault()
+  // Fallback propio "bordered" (no "underline" como Input/Select) -- ya era el default de este
+  // componente antes de que existiera el contexto; se conserva para no cambiar el comportamiento
+  // de un consumidor que no usa `FieldDefaultsProvider`.
+  const resolvedVariant = variant ?? defaultVariant ?? "bordered"
   return (
     <textarea
       data-slot="textarea"
-      data-variant={variant}
+      data-variant={resolvedVariant}
       className={cn(
         "w-full min-w-0 bg-transparent text-sm text-foreground",
         "outline-none transition-colors duration-150 resize-y",
         "placeholder:font-normal placeholder:text-muted-foreground",
         "disabled:pointer-events-none disabled:opacity-40",
-        variant === "underline" && [
+        resolvedVariant === "underline" && [
           "px-0 py-1 font-semibold",
           "border-0 border-b border-input rounded-none",
           "focus-visible:border-b-2 focus-visible:border-b-[#007AB3] focus-visible:ring-0",
           "aria-invalid:border-b-2 aria-invalid:border-b-destructive",
         ],
-        variant === "bordered" && [
+        resolvedVariant === "bordered" && [
           "px-3 py-2 font-normal",
           "border border-input rounded bg-white",
           "focus-visible:border-[#1B5FAD] focus-visible:ring-2 focus-visible:ring-[#1B5FAD]/20",

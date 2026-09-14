@@ -4,6 +4,7 @@ import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 
 import { cn } from "../utils"
+import { useFieldVariantDefault } from "../field-defaults"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
 
 const Select = SelectPrimitive.Root
@@ -31,13 +32,15 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
 function SelectTrigger({
   className,
   size = "default",
-  variant = "underline",
+  variant,
   children,
   ...props
 }: SelectPrimitive.Trigger.Props & {
   size?: "sm" | "default"
   variant?: "underline" | "bordered"
 }) {
+  const defaultVariant = useFieldVariantDefault()
+  const resolvedVariant = variant ?? defaultVariant ?? "underline"
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
@@ -50,14 +53,14 @@ function SelectTrigger({
         "data-placeholder:font-normal data-placeholder:text-muted-foreground/50",
         "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        variant === "underline" && [
+        resolvedVariant === "underline" && [
           "bg-transparent px-0 py-1 font-semibold text-base",
           "rounded-none border-0 border-b border-input",
           "focus-visible:border-b-2 focus-visible:border-b-[#007AB3]",
           "data-[state=open]:border-b-2 data-[state=open]:border-b-[#007AB3]",
           "aria-invalid:border-b-2 aria-invalid:border-b-destructive",
         ],
-        variant === "bordered" && [
+        resolvedVariant === "bordered" && [
           "bg-white px-3 py-2 font-normal",
           "border border-input rounded",
           "focus-visible:border-[#1B5FAD] focus-visible:ring-2 focus-visible:ring-[#1B5FAD]/20",

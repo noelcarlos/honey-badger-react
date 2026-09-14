@@ -10,6 +10,7 @@ import { cn } from "../utils"
 import { Label } from "../primitives/label"
 import { ErrorMessage } from "./error-message"
 import { shouldShowFieldError, type ShowErrorOn } from "./forms/field"
+import { useFieldVariantDefault } from "../field-defaults"
 
 interface MultiSelectOption {
   value: string
@@ -26,6 +27,7 @@ interface MultiSelectFieldProps<TFieldValues extends FieldValues> {
   className?: string
   "data-testid"?: string
   showErrorOn?: ShowErrorOn
+  variant?: "underline" | "bordered"
 }
 
 const popupClass = cn(
@@ -54,9 +56,12 @@ export function MultiSelectField<TFieldValues extends FieldValues>({
   className,
   "data-testid": dataTestId,
   showErrorOn = "change",
+  variant,
 }: MultiSelectFieldProps<TFieldValues>): ReactNode {
   const { control, formState } = useFormContext<TFieldValues>()
   const { field, fieldState: { error, isTouched, isDirty } } = useController({ name, control, defaultValue: [] as never })
+  const defaultVariant = useFieldVariantDefault()
+  const resolvedVariant = variant ?? defaultVariant ?? "underline"
 
   const shouldShowError = shouldShowFieldError(
     !!error,
@@ -92,9 +97,17 @@ export function MultiSelectField<TFieldValues extends FieldValues>({
       >
         <div
           className={cn(
-            "min-h-10 w-full border-b transition-colors duration-150",
-            "focus-within:border-b-2 focus-within:border-b-[#007AB3]",
-            shouldShowError ? "border-b-2 border-b-destructive" : "border-input",
+            "min-h-10 w-full transition-colors duration-150",
+            resolvedVariant === "underline" && [
+              "border-b px-0",
+              "focus-within:border-b-2 focus-within:border-b-[#007AB3]",
+              shouldShowError ? "border-b-2 border-b-destructive" : "border-input",
+            ],
+            resolvedVariant === "bordered" && [
+              "border rounded bg-white px-3",
+              "focus-within:border-[#1B5FAD] focus-within:ring-2 focus-within:ring-[#1B5FAD]/20",
+              shouldShowError ? "border-destructive ring-2 ring-destructive/20" : "border-input",
+            ],
           )}
         >
           <Combobox.Chips className="flex flex-wrap items-center gap-1 pb-1 pt-0.5">
