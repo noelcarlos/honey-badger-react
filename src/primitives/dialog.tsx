@@ -26,6 +26,9 @@ export function Dialog({ open, onClose, children }: DialogProps) {
     <div
       className="fixed inset-0 z-50 flex items-center justify-center"
       style={{ backgroundColor: "rgba(0,0,0,0.4)" }}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dialog-title"
     >
       {children}
     </div>
@@ -54,11 +57,12 @@ export function DialogPanel({ children, className, width = "500px", height }: Di
 export function DialogHeader({ children, onClose }: { children: ReactNode; onClose?: () => void }) {
   return (
     <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 shrink-0">
-      <h2 className="text-base font-semibold text-gray-900">{children}</h2>
+      <h2 id="dialog-title" className="text-base font-semibold text-gray-900">{children}</h2>
       {onClose && (
         <button
           type="button"
           onClick={onClose}
+          aria-label="Cerrar"
           className="inline-flex items-center justify-center rounded p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#1B5FAD]"
         >
           <X className="size-4" />
