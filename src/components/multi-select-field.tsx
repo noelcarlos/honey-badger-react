@@ -104,7 +104,9 @@ export function MultiSelectField<TFieldValues extends FieldValues>({
               shouldShowError ? "border-b-2 border-b-destructive" : "border-input",
             ],
             resolvedVariant === "bordered" && [
-              "border rounded bg-white px-3",
+              // Bug real reportado por un consumidor (mbigblue-web, selector de tema claro/oscuro):
+              // ver el mismo comentario en primitives/input.tsx.
+              "border rounded bg-card px-3",
               "focus-within:border-[#1B5FAD] focus-within:ring-2 focus-within:ring-[#1B5FAD]/20",
               shouldShowError ? "border-destructive ring-2 ring-destructive/20" : "border-input",
             ],

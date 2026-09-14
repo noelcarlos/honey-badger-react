@@ -61,7 +61,9 @@ function SelectTrigger({
           "aria-invalid:border-b-2 aria-invalid:border-b-destructive",
         ],
         resolvedVariant === "bordered" && [
-          "bg-white px-3 py-2 text-base font-medium",
+          // Bug real reportado por un consumidor (mbigblue-web, selector de tema claro/oscuro):
+          // ver el mismo comentario en input.tsx.
+          "bg-card px-3 py-2 text-base font-medium",
           "border border-input rounded",
           "focus-visible:border-[#1B5FAD] focus-visible:ring-2 focus-visible:ring-[#1B5FAD]/20",
           "data-[state=open]:border-[#1B5FAD] data-[state=open]:ring-2 data-[state=open]:ring-[#1B5FAD]/20",

@@ -33,7 +33,12 @@ function Input({ className, type, variant, ...props }: InputProps) {
           // de dentro seguia en el mismo `text-sm` (14px) heredado de la base -- se desaprovechaba
           // el propio espacio que el variant existe para dar. `text-base` (16px) explicito.
           "px-3 py-2 text-base font-medium",
-          "border border-input rounded bg-white",
+          // Bug real reportado por un consumidor (mbigblue-web, selector de tema claro/oscuro):
+          // `bg-white` es un literal, no sigue el tema del consumidor -- `bg-card` resuelve
+          // `var(--card)`, que en un consumidor sin dark mode sigue siendo blanco (sin cambio de
+          // comportamiento), pero permite que uno con `.dark` pinte el campo con su superficie
+          // oscura real en vez de un input blanco flotando en una pantalla oscura.
+          "border border-input rounded bg-card",
           "focus-visible:border-[#1B5FAD] focus-visible:ring-2 focus-visible:ring-[#1B5FAD]/20",
           "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",
         ],

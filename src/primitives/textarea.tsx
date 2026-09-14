@@ -29,7 +29,9 @@ function Textarea({ className, variant, ...props }: TextareaProps) {
         ],
         resolvedVariant === "bordered" && [
           "px-3 py-2 text-base font-medium",
-          "border border-input rounded bg-white",
+          // Bug real reportado por un consumidor (mbigblue-web, selector de tema claro/oscuro):
+          // ver el mismo comentario en input.tsx.
+          "border border-input rounded bg-card",
           "focus-visible:border-[#1B5FAD] focus-visible:ring-2 focus-visible:ring-[#1B5FAD]/20",
           "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",
         ],
