@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../primitives/select"
-import { Field } from "./forms/field"
+import { Field, type ShowErrorOn } from "./forms/field"
 
 interface SelectOption {
   value: string | null
@@ -25,6 +25,9 @@ interface SelectFieldProps<TFieldValues extends FieldValues> {
   required?: boolean
   variant?: "underline" | "bordered"
   className?: string
+  wrapperClassName?: string
+  "data-testid"?: string
+  showErrorOn?: ShowErrorOn
 }
 
 export function SelectField<TFieldValues extends FieldValues>({
@@ -36,6 +39,9 @@ export function SelectField<TFieldValues extends FieldValues>({
   required,
   variant,
   className,
+  wrapperClassName,
+  "data-testid": dataTestId,
+  showErrorOn,
 }: SelectFieldProps<TFieldValues>): ReactNode {
   return (
     <Field<TFieldValues>
@@ -43,14 +49,16 @@ export function SelectField<TFieldValues extends FieldValues>({
       label={label}
       description={description}
       required={required}
-      className={className}
-      render={(field) => (
+      wrapperClassName={wrapperClassName}
+      data-testid={dataTestId}
+      showErrorOn={showErrorOn}
+      render={(field, meta) => (
         <Select
           value={(field.value as string | null | undefined) ?? null}
           onValueChange={(val) => field.onChange(val)}
           items={options}
         >
-          <SelectTrigger variant={variant}>
+          <SelectTrigger variant={variant} className={className} data-testid={meta["data-testid"]}>
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
           <SelectContent>

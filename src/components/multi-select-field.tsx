@@ -9,6 +9,7 @@ import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react"
 import { cn } from "../utils"
 import { Label } from "../primitives/label"
 import { ErrorMessage } from "./error-message"
+import { shouldShowFieldError, type ShowErrorOn } from "./forms/field"
 
 interface MultiSelectOption {
   value: string
@@ -23,6 +24,8 @@ interface MultiSelectFieldProps<TFieldValues extends FieldValues> {
   description?: string
   required?: boolean
   className?: string
+  "data-testid"?: string
+  showErrorOn?: ShowErrorOn
 }
 
 const popupClass = cn(
@@ -49,9 +52,17 @@ export function MultiSelectField<TFieldValues extends FieldValues>({
   description,
   required,
   className,
+  "data-testid": dataTestId,
+  showErrorOn = "change",
 }: MultiSelectFieldProps<TFieldValues>): ReactNode {
-  const { control } = useFormContext<TFieldValues>()
-  const { field, fieldState: { error } } = useController({ name, control, defaultValue: [] as never })
+  const { control, formState } = useFormContext<TFieldValues>()
+  const { field, fieldState: { error, isTouched, isDirty } } = useController({ name, control, defaultValue: [] as never })
+
+  const shouldShowError = shouldShowFieldError(
+    !!error,
+    { isTouched, isDirty, isSubmitted: formState.isSubmitted },
+    showErrorOn
+  )
 
   const selected = (field.value as string[]) ?? []
   const labelMap = Object.fromEntries(options.map((o) => [o.value, o.label]))
@@ -83,7 +94,7 @@ export function MultiSelectField<TFieldValues extends FieldValues>({
           className={cn(
             "min-h-10 w-full border-b transition-colors duration-150",
             "focus-within:border-b-2 focus-within:border-b-[#007AB3]",
-            error ? "border-b-2 border-b-destructive" : "border-input",
+            shouldShowError ? "border-b-2 border-b-destructive" : "border-input",
           )}
         >
           <Combobox.Chips className="flex flex-wrap items-center gap-1 pb-1 pt-0.5">
@@ -101,7 +112,8 @@ export function MultiSelectField<TFieldValues extends FieldValues>({
             <div className="relative flex flex-1 items-center">
               <Combobox.Input
                 placeholder={selected.length === 0 ? placeholder : undefined}
-                aria-invalid={!!error}
+                aria-invalid={shouldShowError}
+                data-testid={dataTestId}
                 className={cn(
                   "min-w-24 flex-1 bg-transparent py-1",
                   "text-sm font-semibold text-foreground outline-none",
@@ -136,10 +148,12 @@ export function MultiSelectField<TFieldValues extends FieldValues>({
         </Combobox.Portal>
       </Combobox.Root>
 
-      {description && !error && (
+      {description && !shouldShowError && (
         <p className="text-xs text-muted-foreground">{description}</p>
       )}
-      <ErrorMessage message={error?.message} />
+      {shouldShowError && (
+        <ErrorMessage message={error?.message} data-testid={dataTestId ? `${dataTestId}Error` : undefined} />
+      )}
     </div>
   )
 }

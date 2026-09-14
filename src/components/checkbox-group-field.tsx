@@ -8,6 +8,7 @@ import { CheckIcon } from "lucide-react"
 import { cn } from "../utils"
 import { Label } from "../primitives/label"
 import { ErrorMessage } from "./error-message"
+import { shouldShowFieldError, type ShowErrorOn } from "./forms/field"
 
 interface CheckboxOption {
   value: string
@@ -22,6 +23,8 @@ interface CheckboxGroupFieldProps<TFieldValues extends FieldValues> {
   description?: string
   required?: boolean
   className?: string
+  "data-testid"?: string
+  showErrorOn?: ShowErrorOn
 }
 
 export function CheckboxGroupField<TFieldValues extends FieldValues>({
@@ -31,19 +34,27 @@ export function CheckboxGroupField<TFieldValues extends FieldValues>({
   description,
   required,
   className,
+  "data-testid": dataTestId,
+  showErrorOn = "change",
 }: CheckboxGroupFieldProps<TFieldValues>): ReactNode {
-  const { control } = useFormContext<TFieldValues>()
-  const { field, fieldState: { error } } = useController({ name, control, defaultValue: [] as never })
+  const { control, formState } = useFormContext<TFieldValues>()
+  const { field, fieldState: { error, isTouched, isDirty } } = useController({ name, control, defaultValue: [] as never })
+
+  const shouldShowError = shouldShowFieldError(
+    !!error,
+    { isTouched, isDirty, isSubmitted: formState.isSubmitted },
+    showErrorOn
+  )
 
   const selected = (field.value as string[]) ?? []
 
   return (
-    <div className={cn("flex flex-col gap-1.5", className)}>
+    <div className={cn("flex flex-col gap-1.5", className)} data-testid={dataTestId}>
       <Label className={cn(required && "after:ml-0.5 after:text-destructive after:content-['*']")}>
         {label}
       </Label>
 
-      {description && !error && (
+      {description && !shouldShowError && (
         <p className="text-xs text-muted-foreground">{description}</p>
       )}
 
@@ -61,7 +72,8 @@ export function CheckboxGroupField<TFieldValues extends FieldValues>({
               <Checkbox.Root
                 checked={isChecked}
                 onCheckedChange={toggle}
-                aria-invalid={!!error}
+                aria-invalid={shouldShowError}
+                data-testid={dataTestId ? `${dataTestId}-${opt.value}` : undefined}
                 className={cn(
                   "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-[4px] border-2",
                   "outline-none transition-colors duration-150",
@@ -69,7 +81,7 @@ export function CheckboxGroupField<TFieldValues extends FieldValues>({
                   "disabled:pointer-events-none disabled:opacity-40",
                   isChecked
                     ? "border-[#007AB3] bg-[#007AB3]"
-                    : error
+                    : shouldShowError
                       ? "border-destructive"
                       : "border-input hover:border-[#007AB3]/60",
                 )}
@@ -90,7 +102,9 @@ export function CheckboxGroupField<TFieldValues extends FieldValues>({
         })}
       </div>
 
-      <ErrorMessage message={error?.message} />
+      {shouldShowError && (
+        <ErrorMessage message={error?.message} data-testid={dataTestId ? `${dataTestId}Error` : undefined} />
+      )}
     </div>
   )
 }

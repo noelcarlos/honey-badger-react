@@ -13,6 +13,7 @@ interface FormButtonProps {
   className?: string
   type?: "submit" | "button" | "reset"
   autoFocus?: boolean
+  "data-testid"?: string
 }
 
 const VARIANTS = {
@@ -31,6 +32,7 @@ export function FormButton({
   className,
   type,
   autoFocus,
+  "data-testid": dataTestId,
 }: FormButtonProps): ReactNode {
   const resolvedType = type ?? (variant === "submit" ? "submit" : "button")
 
@@ -40,6 +42,7 @@ export function FormButton({
       disabled={disabled ?? loading}
       onClick={onClick}
       autoFocus={autoFocus}
+      data-testid={dataTestId}
       className={cn(
         "inline-flex items-center justify-center gap-2",
         "rounded-md px-4 py-2 text-sm font-medium",

@@ -4,7 +4,7 @@ import type { FieldValues, Path } from "react-hook-form"
 import type { ReactNode } from "react"
 import { Input } from "../primitives/input"
 import type { InputProps } from "../primitives/input"
-import { Field } from "./forms/field"
+import { Field, type ShowErrorOn } from "./forms/field"
 
 interface InputFieldProps<TFieldValues extends FieldValues> {
   name: Path<TFieldValues>
@@ -15,6 +15,13 @@ interface InputFieldProps<TFieldValues extends FieldValues> {
   type?: React.HTMLInputTypeAttribute
   variant?: InputProps["variant"]
   className?: string
+  wrapperClassName?: string
+  "data-testid"?: string
+  showErrorOn?: ShowErrorOn
+  /** Transforma el valor crudo del evento del DOM (siempre string) antes de que llegue al
+   * `onChange` de react-hook-form -- p.ej. `parse={(v) => Number(v)}` en un input numerico de una
+   * calculadora, donde react-hook-form debe guardar un `number`, no el string que da el <input>. */
+  parse?: (rawValue: string) => unknown
 }
 
 export function InputField<TFieldValues extends FieldValues>({
@@ -26,6 +33,10 @@ export function InputField<TFieldValues extends FieldValues>({
   type,
   variant,
   className,
+  wrapperClassName,
+  "data-testid": dataTestId,
+  showErrorOn,
+  parse,
 }: InputFieldProps<TFieldValues>): ReactNode {
   return (
     <Field<TFieldValues>
@@ -33,13 +44,18 @@ export function InputField<TFieldValues extends FieldValues>({
       label={label}
       description={description}
       required={required}
-      className={className}
-      render={(field) => (
+      wrapperClassName={wrapperClassName}
+      data-testid={dataTestId}
+      showErrorOn={showErrorOn}
+      render={(field, meta) => (
         <Input
           {...field}
+          onChange={(e) => field.onChange(parse ? parse(e.target.value) : e.target.value)}
           type={type}
           variant={variant}
           placeholder={placeholder}
+          className={className}
+          data-testid={meta["data-testid"]}
           value={field.value as string | number | undefined ?? ""}
         />
       )}

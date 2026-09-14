@@ -7,6 +7,7 @@ import type { ReactNode } from "react"
 import { CheckIcon } from "lucide-react"
 import { cn } from "../utils"
 import { ErrorMessage } from "./error-message"
+import { shouldShowFieldError, type ShowErrorOn } from "./forms/field"
 
 interface CheckboxFieldProps<TFieldValues extends FieldValues> {
   name: Path<TFieldValues>
@@ -14,6 +15,8 @@ interface CheckboxFieldProps<TFieldValues extends FieldValues> {
   description?: string
   required?: boolean
   className?: string
+  "data-testid"?: string
+  showErrorOn?: ShowErrorOn
 }
 
 export function CheckboxField<TFieldValues extends FieldValues>({
@@ -22,9 +25,17 @@ export function CheckboxField<TFieldValues extends FieldValues>({
   description,
   required,
   className,
+  "data-testid": dataTestId,
+  showErrorOn = "change",
 }: CheckboxFieldProps<TFieldValues>): ReactNode {
-  const { control } = useFormContext<TFieldValues>()
-  const { field, fieldState: { error } } = useController({ name, control, defaultValue: false as never })
+  const { control, formState } = useFormContext<TFieldValues>()
+  const { field, fieldState: { error, isTouched, isDirty } } = useController({ name, control, defaultValue: false as never })
+
+  const shouldShowError = shouldShowFieldError(
+    !!error,
+    { isTouched, isDirty, isSubmitted: formState.isSubmitted },
+    showErrorOn
+  )
 
   return (
     <div className={cn("flex flex-col gap-1", className)}>
@@ -32,7 +43,8 @@ export function CheckboxField<TFieldValues extends FieldValues>({
         <Checkbox.Root
           checked={field.value as boolean}
           onCheckedChange={(val) => field.onChange(val)}
-          aria-invalid={!!error}
+          aria-invalid={shouldShowError}
+          data-testid={dataTestId}
           className={cn(
             "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-[4px] border-2",
             "outline-none transition-colors duration-150",
@@ -40,7 +52,7 @@ export function CheckboxField<TFieldValues extends FieldValues>({
             "disabled:pointer-events-none disabled:opacity-40",
             field.value
               ? "border-[#007AB3] bg-[#007AB3]"
-              : error
+              : shouldShowError
                 ? "border-destructive"
                 : "border-input hover:border-[#007AB3]/60",
           )}
@@ -60,7 +72,9 @@ export function CheckboxField<TFieldValues extends FieldValues>({
         </span>
       </label>
 
-      <ErrorMessage message={error?.message} />
+      {shouldShowError && (
+        <ErrorMessage message={error?.message} data-testid={dataTestId ? `${dataTestId}Error` : undefined} />
+      )}
     </div>
   )
 }

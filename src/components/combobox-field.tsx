@@ -9,6 +9,7 @@ import { CheckIcon, ChevronDownIcon } from "lucide-react"
 import { cn } from "../utils"
 import { Label } from "../primitives/label"
 import { ErrorMessage } from "./error-message"
+import { shouldShowFieldError, type ShowErrorOn } from "./forms/field"
 
 interface ComboboxOption {
   value: string
@@ -24,6 +25,8 @@ interface ComboboxFieldProps<TFieldValues extends FieldValues> {
   required?: boolean
   disabled?: boolean
   className?: string
+  "data-testid"?: string
+  showErrorOn?: ShowErrorOn
 }
 
 const popupClass = cn(
@@ -51,9 +54,17 @@ export function ComboboxField<TFieldValues extends FieldValues>({
   required,
   disabled,
   className,
+  "data-testid": dataTestId,
+  showErrorOn = "change",
 }: ComboboxFieldProps<TFieldValues>): ReactNode {
-  const { control } = useFormContext<TFieldValues>()
-  const { field, fieldState: { error } } = useController({ name, control })
+  const { control, formState } = useFormContext<TFieldValues>()
+  const { field, fieldState: { error, isTouched, isDirty } } = useController({ name, control })
+
+  const shouldShowError = shouldShowFieldError(
+    !!error,
+    { isTouched, isDirty, isSubmitted: formState.isSubmitted },
+    showErrorOn
+  )
 
   const [query, setQuery] = useState("")
 
@@ -92,7 +103,8 @@ export function ComboboxField<TFieldValues extends FieldValues>({
           <Combobox.Input
             placeholder={placeholder}
             disabled={disabled}
-            aria-invalid={!!error}
+            aria-invalid={shouldShowError}
+            data-testid={dataTestId}
             className={cn(
               "h-10 w-full min-w-0 bg-transparent px-0 py-1 pr-8",
               "text-base font-semibold text-foreground",
@@ -101,7 +113,7 @@ export function ComboboxField<TFieldValues extends FieldValues>({
               "transition-colors duration-150",
               "focus-visible:border-b-2 focus-visible:border-b-[#007AB3] focus-visible:ring-0",
               "disabled:pointer-events-none disabled:opacity-40",
-              error ? "border-b-2 border-b-destructive" : "border-input",
+              shouldShowError ? "border-b-2 border-b-destructive" : "border-input",
             )}
           />
           <Combobox.Icon className="pointer-events-none absolute right-0 flex size-4 items-center justify-center text-muted-foreground">
@@ -130,10 +142,12 @@ export function ComboboxField<TFieldValues extends FieldValues>({
         </Combobox.Portal>
       </Combobox.Root>
 
-      {description && !error && (
+      {description && !shouldShowError && (
         <p className="text-xs text-muted-foreground">{description}</p>
       )}
-      <ErrorMessage message={error?.message} />
+      {shouldShowError && (
+        <ErrorMessage message={error?.message} data-testid={dataTestId ? `${dataTestId}Error` : undefined} />
+      )}
     </div>
   )
 }
