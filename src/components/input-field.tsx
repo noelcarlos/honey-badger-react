@@ -26,6 +26,7 @@ interface InputFieldProps<TFieldValues extends FieldValues> {
    * recibe el valor crudo del DOM, antes de `parse`. Para paginas que necesitan reaccionar a un
    * campo cambiando otro (p.ej. una calculadora recalculando un total). */
   onChange?: (rawValue: string) => void
+  disabled?: boolean
 }
 
 export function InputField<TFieldValues extends FieldValues>({
@@ -42,6 +43,7 @@ export function InputField<TFieldValues extends FieldValues>({
   showErrorOn,
   parse,
   onChange,
+  disabled,
 }: InputFieldProps<TFieldValues>): ReactNode {
   return (
     <Field<TFieldValues>
@@ -64,6 +66,7 @@ export function InputField<TFieldValues extends FieldValues>({
           placeholder={placeholder}
           className={className}
           data-testid={meta["data-testid"]}
+          disabled={disabled}
           value={field.value as string | number | undefined ?? ""}
         />
       )}

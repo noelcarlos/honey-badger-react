@@ -19,6 +19,8 @@ interface TextareaFieldProps<TFieldValues extends FieldValues> {
   "data-testid"?: string
   showErrorOn?: ShowErrorOn
   parse?: (rawValue: string) => unknown
+  onChange?: (rawValue: string) => void
+  disabled?: boolean
 }
 
 export function TextareaField<TFieldValues extends FieldValues>({
@@ -34,6 +36,8 @@ export function TextareaField<TFieldValues extends FieldValues>({
   "data-testid": dataTestId,
   showErrorOn,
   parse,
+  onChange,
+  disabled,
 }: TextareaFieldProps<TFieldValues>): ReactNode {
   return (
     <Field<TFieldValues>
@@ -47,12 +51,16 @@ export function TextareaField<TFieldValues extends FieldValues>({
       render={(field, meta) => (
         <Textarea
           {...field}
-          onChange={(e) => field.onChange(parse ? parse(e.target.value) : e.target.value)}
+          onChange={(e) => {
+            field.onChange(parse ? parse(e.target.value) : e.target.value)
+            onChange?.(e.target.value)
+          }}
           variant={variant}
           placeholder={placeholder}
           rows={rows}
           className={className}
           data-testid={meta["data-testid"]}
+          disabled={disabled}
           value={(field.value as string | undefined) ?? ""}
         />
       )}

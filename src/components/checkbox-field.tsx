@@ -19,6 +19,7 @@ interface CheckboxFieldProps<TFieldValues extends FieldValues> {
   showErrorOn?: ShowErrorOn
   /** Efecto secundario que se dispara ADEMAS de actualizar react-hook-form. */
   onChange?: (checked: boolean) => void
+  disabled?: boolean
 }
 
 export function CheckboxField<TFieldValues extends FieldValues>({
@@ -30,6 +31,7 @@ export function CheckboxField<TFieldValues extends FieldValues>({
   "data-testid": dataTestId,
   showErrorOn = "change",
   onChange,
+  disabled,
 }: CheckboxFieldProps<TFieldValues>): ReactNode {
   const { control, formState } = useFormContext<TFieldValues>()
   const { field, fieldState: { error, isTouched, isDirty } } = useController({ name, control, defaultValue: false as never })
@@ -49,6 +51,7 @@ export function CheckboxField<TFieldValues extends FieldValues>({
             field.onChange(val)
             onChange?.(val as boolean)
           }}
+          disabled={disabled}
           aria-invalid={shouldShowError}
           data-testid={dataTestId}
           className={cn(

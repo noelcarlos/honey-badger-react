@@ -31,6 +31,7 @@ interface SelectFieldProps<TFieldValues extends FieldValues> {
   /** Efecto secundario que se dispara ADEMAS de actualizar react-hook-form -- p.ej. una pagina que
    * copia otros 2 campos cuando este selector cambia (ver login.js/testUser). */
   onChange?: (value: string | null) => void
+  disabled?: boolean
 }
 
 export function SelectField<TFieldValues extends FieldValues>({
@@ -46,6 +47,7 @@ export function SelectField<TFieldValues extends FieldValues>({
   "data-testid": dataTestId,
   showErrorOn,
   onChange,
+  disabled,
 }: SelectFieldProps<TFieldValues>): ReactNode {
   return (
     <Field<TFieldValues>
@@ -64,6 +66,7 @@ export function SelectField<TFieldValues extends FieldValues>({
             onChange?.(val)
           }}
           items={options}
+          disabled={disabled}
         >
           <SelectTrigger variant={variant} className={className} data-testid={meta["data-testid"]}>
             <SelectValue placeholder={placeholder} />
