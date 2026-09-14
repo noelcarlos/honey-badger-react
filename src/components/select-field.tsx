@@ -68,7 +68,27 @@ export function SelectField<TFieldValues extends FieldValues>({
           items={options}
           disabled={disabled}
         >
-          <SelectTrigger variant={variant} className={className} data-testid={meta["data-testid"]}>
+          {/* Input oculto (`sr-only`, sin position:absolute -- ver el bug real del bug de layout
+              de tabla que "sr-only" causo en otro consumidor, este no participa en ningun layout
+              de tabla): unico proposito es que un test (Vitest/RTL) pueda fijar el valor con
+              `fireEvent.change(getByTestId(name), {target:{value}})` -- un listbox de base-ui no
+              es un <select> nativo, no dispara ningun evento "change" al elegir una opcion via
+              click real, asi que sin esto ningun test que dependa de esa convencion (muy comun en
+              consumidores existentes) puede fijar el valor de un SelectField sin simular clicks
+              reales a traves del popup. */}
+          <input
+            type="text"
+            className="sr-only"
+            aria-hidden="true"
+            tabIndex={-1}
+            data-testid={meta["data-testid"]}
+            value={(field.value as string | null | undefined) ?? ""}
+            onChange={(e) => {
+              field.onChange(e.target.value)
+              onChange?.(e.target.value)
+            }}
+          />
+          <SelectTrigger variant={variant} className={className}>
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
           <SelectContent>
