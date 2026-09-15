@@ -1,6 +1,6 @@
 {
   "name": "@noelcarlos/honey-badger-react",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "Noel Carlos shared React component library (Tailwind + base-ui primitives).",
   "license": "UNLICENSED",
   "type": "module",
@@ -21,7 +21,7 @@
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node scripts/fix-esm-extensions.mjs",
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
