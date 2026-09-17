@@ -12,13 +12,17 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-4 overflow-hidden rounded-sm text-sm text-card-foreground",
+        "group/card flex flex-col gap-4 overflow-hidden rounded-sm bg-card text-sm text-card-foreground",
         "border border-border/60 shadow-none",
         "has-data-[slot=card-footer]:pb-0",
         "data-[size=sm]:gap-3",
         className
       )}
-      style={{ backgroundColor: "var(--color-card, var(--card, #fff))", ...style }}
+      // El fondo va por clase (no inline) para que tailwind-merge resuelva `bg-card` frente
+      // al `bg-*` del consumidor: antes el `backgroundColor` inline pisaba siempre cualquier
+      // fondo (p. ej. una Card oscura quedaba blanca con texto invisible). Misma dirección
+      // que 2b2c4fd (bg-card en primitivos de campo para tema oscuro).
+      style={style}
       {...props}
     />
   )
