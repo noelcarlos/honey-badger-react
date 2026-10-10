@@ -25,6 +25,12 @@ interface StepIndicatorProps {
   canNavigate?: (index: number) => boolean
   /** Screen-reader text appended to the label of a completed step. Defaults to "completed". */
   completedLabel?: string
+  /**
+   * "default": the original layout (each step as wide as its label, connectors fill the rest).
+   * "equal": every step gets the same width, labels are centred under their circle and may
+   * wrap, and the connector runs between the circles.
+   */
+  layout?: "default" | "equal"
   className?: string
 }
 
@@ -35,11 +41,13 @@ export function StepIndicator({
   isStepComplete,
   canNavigate,
   completedLabel = "completed",
+  layout = "default",
   className,
 }: StepIndicatorProps): ReactNode {
+  const equal = layout === "equal"
   return (
     <nav aria-label="Progress" className={cn("w-full", className)}>
-      <ol className="flex items-center">
+      <ol className={equal ? "flex items-start" : "flex items-center"}>
         {steps.map((step, i) => {
           const isEnabled = canNavigate ? canNavigate(i) : i < currentStep
           const isCompleted = isStepComplete ? isStepComplete(i) && i !== currentStep : i < currentStep
@@ -47,12 +55,23 @@ export function StepIndicator({
           const isLast = i === steps.length - 1
 
           return (
-            <li key={i} className={cn("flex items-center", !isLast && "flex-1")}>
+            <li
+              key={i}
+              className={
+                equal
+                  ? "relative flex flex-1 flex-col items-center"
+                  : cn("flex items-center", !isLast && "flex-1")
+              }
+            >
               <button
                 type="button"
                 disabled={!isEnabled}
+                aria-current={isCurrent ? "step" : undefined}
                 onClick={() => isEnabled && onStepClick?.(i)}
-                className="flex flex-col items-center gap-1.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default"
+                className={cn(
+                  "flex flex-col items-center gap-1.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default",
+                  equal && "relative z-10 max-w-full",
+                )}
               >
                 <span
                   className={cn(
@@ -68,7 +87,8 @@ export function StepIndicator({
                 </span>
                 <span
                   className={cn(
-                    "hidden text-xs font-medium sm:block whitespace-nowrap",
+                    "hidden text-xs font-medium sm:block",
+                    equal ? "text-center" : "whitespace-nowrap",
                     isCurrent && "text-[color:var(--step-accent,var(--hb-accent,#007AB3))]",
                     isCompleted && "text-foreground",
                     !isCompleted && !isCurrent && "text-muted-foreground",
@@ -83,7 +103,9 @@ export function StepIndicator({
                 <div
                   aria-hidden="true"
                   className={cn(
-                    "mx-2 mb-5 h-0.5 flex-1 transition-colors duration-300",
+                    equal
+                      ? "absolute top-4 left-[calc(50%+1.5rem)] right-[calc(-50%+1.5rem)] h-0.5 transition-colors duration-300"
+                      : "mx-2 mb-5 h-0.5 flex-1 transition-colors duration-300",
                     i < currentStep ? "bg-[color:var(--step-accent,var(--hb-accent,#007AB3))]" : "bg-input",
                   )}
                 />
