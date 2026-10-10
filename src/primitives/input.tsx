@@ -39,7 +39,7 @@ function Input({ className, type, variant, ...props }: InputProps) {
           // comportamiento), pero permite que uno con `.dark` pinte el campo con su superficie
           // oscura real en vez de un input blanco flotando en una pantalla oscura.
           "border border-input rounded bg-card",
-          "focus-visible:border-[#1B5FAD] focus-visible:ring-2 focus-visible:ring-[#1B5FAD]/20",
+          "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30",
           "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",
         ],
         className

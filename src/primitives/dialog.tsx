@@ -54,7 +54,16 @@ export function DialogPanel({ children, className, width = "500px", height }: Di
   )
 }
 
-export function DialogHeader({ children, onClose }: { children: ReactNode; onClose?: () => void }) {
+export function DialogHeader({
+  children,
+  onClose,
+  closeLabel = "Close",
+}: {
+  children: ReactNode
+  onClose?: () => void
+  /** Accessible name of the close (x) button. Defaults to "Close". */
+  closeLabel?: string
+}) {
   return (
     <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 shrink-0">
       <h2 id="dialog-title" className="text-base font-semibold text-gray-900">{children}</h2>
@@ -62,7 +71,8 @@ export function DialogHeader({ children, onClose }: { children: ReactNode; onClo
         <button
           type="button"
           onClick={onClose}
-          aria-label="Cerrar"
+          aria-label={closeLabel}
+          data-dialog-close
           className="inline-flex items-center justify-center rounded p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#1B5FAD]"
         >
           <X className="size-4" />

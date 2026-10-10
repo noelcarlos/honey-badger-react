@@ -65,8 +65,8 @@ function SelectTrigger({
           // ver el mismo comentario en input.tsx.
           "bg-card px-3 py-2 text-base font-medium",
           "border border-input rounded",
-          "focus-visible:border-[#1B5FAD] focus-visible:ring-2 focus-visible:ring-[#1B5FAD]/20",
-          "data-[state=open]:border-[#1B5FAD] data-[state=open]:ring-2 data-[state=open]:ring-[#1B5FAD]/20",
+          "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30",
+          "data-[state=open]:border-ring data-[state=open]:ring-2 data-[state=open]:ring-ring/30",
           "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",
         ],
         className

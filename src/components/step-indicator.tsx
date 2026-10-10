@@ -12,6 +12,14 @@ interface StepIndicatorProps {
   steps: StepDef[]
   currentStep: number
   onStepClick?: (index: number) => void
+  /**
+   * Which steps show the check mark. By default every step before the current one; give it to
+   * mark only the steps that hold valid data. Navigation is unchanged: only steps before the
+   * current one are clickable.
+   */
+  isStepComplete?: (index: number) => boolean
+  /** Screen-reader text appended to the label of a completed step. Defaults to "completed". */
+  completedLabel?: string
   className?: string
 }
 
@@ -19,13 +27,16 @@ export function StepIndicator({
   steps,
   currentStep,
   onStepClick,
+  isStepComplete,
+  completedLabel = "completed",
   className,
 }: StepIndicatorProps): ReactNode {
   return (
     <nav aria-label="Progress" className={cn("w-full", className)}>
       <ol className="flex items-center">
         {steps.map((step, i) => {
-          const isCompleted = i < currentStep
+          const isReachable = i < currentStep
+          const isCompleted = isStepComplete ? isStepComplete(i) && i !== currentStep : isReachable
           const isCurrent = i === currentStep
           const isLast = i === steps.length - 1
 
@@ -33,9 +44,9 @@ export function StepIndicator({
             <li key={i} className={cn("flex items-center", !isLast && "flex-1")}>
               <button
                 type="button"
-                disabled={!isCompleted}
-                onClick={() => isCompleted && onStepClick?.(i)}
-                className="flex flex-col items-center gap-1.5 disabled:cursor-default"
+                disabled={!isReachable}
+                onClick={() => isReachable && onStepClick?.(i)}
+                className="flex flex-col items-center gap-1.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default"
               >
                 <span
                   className={cn(
@@ -45,7 +56,7 @@ export function StepIndicator({
                     !isCompleted && !isCurrent && "border-input bg-background text-muted-foreground",
                   )}
                 >
-                  {isCompleted ? <CheckIcon className="size-4" /> : <span>{i + 1}</span>}
+                  {isCompleted ? <CheckIcon className="size-4" aria-hidden="true" /> : <span>{i + 1}</span>}
                 </span>
                 <span
                   className={cn(
@@ -56,11 +67,13 @@ export function StepIndicator({
                   )}
                 >
                   {step.label}
+                  {isCompleted && <span className="sr-only"> ({completedLabel})</span>}
                 </span>
               </button>
 
               {!isLast && (
                 <div
+                  aria-hidden="true"
                   className={cn(
                     "mx-2 mb-5 h-0.5 flex-1 transition-colors duration-300",
                     i < currentStep ? "bg-[#007AB3]" : "bg-input",

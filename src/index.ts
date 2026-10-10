@@ -39,6 +39,7 @@ export type { TextareaProps } from "./primitives/textarea"
 
 // Components
 export { ErrorMessage } from "./components/error-message"
+export type { ErrorMessageVariant } from "./components/error-message"
 export { ErrorBoundary } from "./components/error-boundary"
 export { CardSelector } from "./components/card-selector"
 export { CheckboxField } from "./components/checkbox-field"
