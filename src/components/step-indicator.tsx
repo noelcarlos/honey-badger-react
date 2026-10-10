@@ -14,10 +14,15 @@ interface StepIndicatorProps {
   onStepClick?: (index: number) => void
   /**
    * Which steps show the check mark. By default every step before the current one; give it to
-   * mark only the steps that hold valid data. Navigation is unchanged: only steps before the
-   * current one are clickable.
+   * mark only the steps that hold valid data. It does not affect which steps are clickable
+   * (see `canNavigate`).
    */
   isStepComplete?: (index: number) => boolean
+  /**
+   * Which steps can be chosen. By default only the completed ones (the steps before the
+   * current one); give it to allow any step, for example while editing.
+   */
+  canNavigate?: (index: number) => boolean
   /** Screen-reader text appended to the label of a completed step. Defaults to "completed". */
   completedLabel?: string
   className?: string
@@ -28,6 +33,7 @@ export function StepIndicator({
   currentStep,
   onStepClick,
   isStepComplete,
+  canNavigate,
   completedLabel = "completed",
   className,
 }: StepIndicatorProps): ReactNode {
@@ -35,8 +41,8 @@ export function StepIndicator({
     <nav aria-label="Progress" className={cn("w-full", className)}>
       <ol className="flex items-center">
         {steps.map((step, i) => {
-          const isReachable = i < currentStep
-          const isCompleted = isStepComplete ? isStepComplete(i) && i !== currentStep : isReachable
+          const isEnabled = canNavigate ? canNavigate(i) : i < currentStep
+          const isCompleted = isStepComplete ? isStepComplete(i) && i !== currentStep : i < currentStep
           const isCurrent = i === currentStep
           const isLast = i === steps.length - 1
 
@@ -44,8 +50,8 @@ export function StepIndicator({
             <li key={i} className={cn("flex items-center", !isLast && "flex-1")}>
               <button
                 type="button"
-                disabled={!isReachable}
-                onClick={() => isReachable && onStepClick?.(i)}
+                disabled={!isEnabled}
+                onClick={() => isEnabled && onStepClick?.(i)}
                 className="flex flex-col items-center gap-1.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default"
               >
                 <span
