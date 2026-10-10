@@ -79,15 +79,15 @@ export function DialogHeader({
   const handleClose = onClose ?? (showClose ? dialog.onClose : undefined)
   const renderClose = showClose === false ? false : Boolean(handleClose)
   return (
-    <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 shrink-0">
-      <h2 id="dialog-title" className="text-base font-semibold text-gray-900">{children}</h2>
+    <div className="flex items-center justify-between px-5 py-4 border-b border-[color:var(--hb-dialog-border,var(--color-gray-200))] shrink-0">
+      <h2 id="dialog-title" className="text-base font-semibold text-[color:var(--hb-dialog-foreground,var(--color-gray-900))]">{children}</h2>
       {renderClose && (
         <button
           type="button"
           onClick={handleClose}
           aria-label={closeLabel}
           data-dialog-close
-          className="inline-flex items-center justify-center rounded p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--hb-focus,#1B5FAD)]"
+          className="inline-flex items-center justify-center rounded p-1 text-[color:var(--hb-dialog-close,var(--color-gray-400))] hover:text-[color:var(--hb-dialog-close-hover,var(--color-gray-600))] hover:bg-[color:var(--hb-dialog-close-hover-bg,var(--color-gray-100))] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--hb-focus,#1B5FAD)]"
         >
           <X className="size-4" />
         </button>
@@ -106,7 +106,7 @@ export function DialogBody({ children, className }: { children: ReactNode; class
 
 export function DialogFooter({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("px-5 py-3 border-t border-gray-200 flex items-center justify-end gap-2 shrink-0", className)}>
+    <div className={cn("px-5 py-3 border-t border-[color:var(--hb-dialog-border,var(--color-gray-200))] flex items-center justify-end gap-2 shrink-0", className)}>
       {children}
     </div>
   )
