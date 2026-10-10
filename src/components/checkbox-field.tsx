@@ -57,13 +57,13 @@ export function CheckboxField<TFieldValues extends FieldValues>({
           className={cn(
             "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-[4px] border-2",
             "outline-none transition-colors duration-150",
-            "focus-visible:ring-2 focus-visible:ring-[#007AB3]/60",
+            "focus-visible:ring-2 focus-visible:ring-[color:var(--hb-accent,#007AB3)]/60",
             "disabled:pointer-events-none disabled:opacity-40",
             field.value
-              ? "border-[#007AB3] bg-[#007AB3]"
+              ? "border-[color:var(--hb-accent,#007AB3)] bg-[color:var(--hb-accent,#007AB3)]"
               : shouldShowError
                 ? "border-destructive"
-                : "border-input hover:border-[#007AB3]/60",
+                : "border-input hover:border-[color:var(--hb-accent,#007AB3)]/60",
           )}
         >
           <Checkbox.Indicator>

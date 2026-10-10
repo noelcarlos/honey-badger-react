@@ -23,7 +23,7 @@ function ComboboxSearchInput({
         "text-base font-semibold text-foreground",
         "placeholder:font-normal placeholder:text-muted-foreground/50",
         "transition-colors duration-150",
-        "focus:border-b-2 focus:border-b-[#007AB3]",
+        "focus:border-b-2 focus:border-b-[color:var(--hb-accent,#007AB3)]",
         "aria-invalid:border-b-2 aria-invalid:border-b-destructive",
         "disabled:cursor-not-allowed disabled:opacity-40",
         className

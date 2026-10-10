@@ -35,7 +35,7 @@ export function IncrementalStepperCounter({
   const btnBase = cn(
     "flex size-10 items-center justify-center rounded-[4px] border-2",
     "outline-none transition-colors duration-150",
-    "focus-visible:ring-2 focus-visible:ring-[#007AB3]/60",
+    "focus-visible:ring-2 focus-visible:ring-[color:var(--hb-accent,#007AB3)]/60",
     "disabled:pointer-events-none disabled:opacity-40",
   )
 
@@ -54,7 +54,7 @@ export function IncrementalStepperCounter({
           disabled={value <= min}
           aria-label="Decrease"
           suppressHydrationWarning
-          className={cn(btnBase, "border-[#007AB3] text-[#007AB3] hover:bg-[#007AB3]/10")}
+          className={cn(btnBase, "border-[color:var(--hb-accent,#007AB3)] text-[color:var(--hb-accent,#007AB3)] hover:bg-[color:var(--hb-accent,#007AB3)]/10")}
         >
           <Minus className="size-4" />
         </button>
@@ -75,7 +75,7 @@ export function IncrementalStepperCounter({
           disabled={value >= max}
           aria-label="Increase"
           suppressHydrationWarning
-          className={cn(btnBase, "border-[#007AB3] text-[#007AB3] hover:bg-[#007AB3]/10")}
+          className={cn(btnBase, "border-[color:var(--hb-accent,#007AB3)] text-[color:var(--hb-accent,#007AB3)] hover:bg-[color:var(--hb-accent,#007AB3)]/10")}
         >
           <Plus className="size-4" />
         </button>

@@ -38,7 +38,9 @@ const buttonVariants = cva(
         secondary:
           "bg-muted text-foreground border border-transparent hover:bg-muted/70",
         destructive:
-          "bg-destructive text-white border border-transparent hover:bg-destructive/90",
+          // Texto con el token del consumidor (--color-destructive-foreground) y blanco de reserva:
+          // si el consumidor no lo define, es el mismo `text-white` de siempre.
+          "bg-destructive text-[color:var(--color-destructive-foreground,#fff)] border border-transparent hover:bg-destructive/90",
         link:
           "bg-transparent border border-transparent text-primary underline underline-offset-4 hover:text-primary/80",
       },

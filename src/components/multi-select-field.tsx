@@ -100,14 +100,14 @@ export function MultiSelectField<TFieldValues extends FieldValues>({
             "min-h-10 w-full transition-colors duration-150",
             resolvedVariant === "underline" && [
               "border-b px-0",
-              "focus-within:border-b-2 focus-within:border-b-[#007AB3]",
+              "focus-within:border-b-2 focus-within:border-b-[color:var(--hb-accent,#007AB3)]",
               shouldShowError ? "border-b-2 border-b-destructive" : "border-input",
             ],
             resolvedVariant === "bordered" && [
               // Bug real reportado por un consumidor (mbigblue-web, selector de tema claro/oscuro):
               // ver el mismo comentario en primitives/input.tsx.
               "border rounded bg-card px-3",
-              "focus-within:border-[#1B5FAD] focus-within:ring-2 focus-within:ring-[#1B5FAD]/20",
+              "focus-within:border-[color:var(--hb-focus,#1B5FAD)] focus-within:ring-2 focus-within:ring-[color:var(--hb-focus,#1B5FAD)]/20",
               shouldShowError ? "border-destructive ring-2 ring-destructive/20" : "border-input",
             ],
           )}
@@ -116,7 +116,7 @@ export function MultiSelectField<TFieldValues extends FieldValues>({
             {selected.map((val) => (
               <Combobox.Chip
                 key={val}
-                className="flex items-center gap-1 rounded-[4px] bg-[#007AB3]/10 px-2 py-0.5 text-xs font-semibold text-[#007AB3]"
+                className="flex items-center gap-1 rounded-[4px] bg-[color:var(--hb-accent,#007AB3)]/10 px-2 py-0.5 text-xs font-semibold text-[color:var(--hb-accent,#007AB3)]"
               >
                 {labelMap[val] ?? val}
                 <Combobox.ChipRemove className="flex size-3.5 items-center justify-center rounded-full opacity-60 hover:opacity-100 focus:outline-none">

@@ -1,8 +1,12 @@
 "use client"
 
-import { useEffect, type ReactNode } from "react"
+import { createContext, useContext, useEffect, type ReactNode } from "react"
 import { X } from "lucide-react"
 import { cn } from "../utils"
+
+// El `onClose` del Dialog, para que `DialogHeader showClose` pueda pintar la (x) sin que el
+// consumidor tenga que repetirlo en el header.
+const DialogContext = createContext<{ onClose?: () => void }>({})
 
 interface DialogProps {
   open: boolean
@@ -25,12 +29,12 @@ export function Dialog({ open, onClose, children }: DialogProps) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center"
-      style={{ backgroundColor: "rgba(0,0,0,0.4)" }}
+      style={{ backgroundColor: "var(--hb-dialog-overlay, rgba(0,0,0,0.4))" }}
       role="dialog"
       aria-modal="true"
       aria-labelledby="dialog-title"
     >
-      {children}
+      <DialogContext.Provider value={{ onClose }}>{children}</DialogContext.Provider>
     </div>
   )
 }
@@ -46,7 +50,7 @@ export function DialogPanel({ children, className, width = "500px", height }: Di
   return (
     <div
       className={cn("flex flex-col rounded-lg shadow-2xl max-w-[95vw]", className)}
-      style={{ backgroundColor: "#ffffff", width, height }}
+      style={{ backgroundColor: "var(--hb-dialog-background, #ffffff)", width, height }}
       onClick={(e) => e.stopPropagation()}
     >
       {children}
@@ -58,22 +62,32 @@ export function DialogHeader({
   children,
   onClose,
   closeLabel = "Close",
+  showClose,
 }: {
   children: ReactNode
   onClose?: () => void
   /** Accessible name of the close (x) button. Defaults to "Close". */
   closeLabel?: string
+  /**
+   * Whether to render the close (x) button. By default (absent) it is rendered only when
+   * `onClose` is given. `true` renders it even without `onClose`, using the `onClose` of the
+   * enclosing `Dialog`; `false` never renders it.
+   */
+  showClose?: boolean
 }) {
+  const dialog = useContext(DialogContext)
+  const handleClose = onClose ?? (showClose ? dialog.onClose : undefined)
+  const renderClose = showClose === false ? false : Boolean(handleClose)
   return (
     <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 shrink-0">
       <h2 id="dialog-title" className="text-base font-semibold text-gray-900">{children}</h2>
-      {onClose && (
+      {renderClose && (
         <button
           type="button"
-          onClick={onClose}
+          onClick={handleClose}
           aria-label={closeLabel}
           data-dialog-close
-          className="inline-flex items-center justify-center rounded p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#1B5FAD]"
+          className="inline-flex items-center justify-center rounded p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--hb-focus,#1B5FAD)]"
         >
           <X className="size-4" />
         </button>

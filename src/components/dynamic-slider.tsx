@@ -33,7 +33,7 @@ export function DynamicSlider({ name, min, max, step, marks, format, label }: Dy
       {label && (
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-foreground">{label}</span>
-          <span className="text-sm font-semibold text-[#007AB3]">{formatted}</span>
+          <span className="text-sm font-semibold text-[color:var(--hb-accent,#007AB3)]">{formatted}</span>
         </div>
       )}
 
@@ -52,12 +52,12 @@ export function DynamicSlider({ name, min, max, step, marks, format, label }: Dy
               error && "bg-destructive/20",
             )}
           >
-            <Slider.Indicator className="rounded-full bg-[#007AB3]" />
+            <Slider.Indicator className="rounded-full bg-[color:var(--hb-accent,#007AB3)]" />
             <Slider.Thumb
               className={cn(
-                "size-5 rounded-full border-2 border-[#007AB3] bg-white shadow-sm",
+                "size-5 rounded-full border-2 border-[color:var(--hb-accent,#007AB3)] bg-white shadow-sm",
                 "outline-none transition-shadow duration-150",
-                "focus-visible:ring-2 focus-visible:ring-[#007AB3]/60",
+                "focus-visible:ring-2 focus-visible:ring-[color:var(--hb-accent,#007AB3)]/60",
                 "data-[dragging]:shadow-md",
               )}
             />

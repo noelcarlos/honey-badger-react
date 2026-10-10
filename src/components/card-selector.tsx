@@ -47,15 +47,15 @@ export function CardSelector({ name, options, columns = 2 }: CardSelectorProps):
               className={cn(
                 "flex cursor-pointer flex-col gap-2 rounded-lg border-2 p-4",
                 "outline-none transition-colors duration-150",
-                "focus-visible:ring-2 focus-visible:ring-[#007AB3]",
+                "focus-visible:ring-2 focus-visible:ring-[color:var(--hb-accent,#007AB3)]",
                 isSelected
-                  ? "border-[#007AB3] bg-[#007AB3]/5"
-                  : "border-input hover:border-[#007AB3]/50",
+                  ? "border-[color:var(--hb-accent,#007AB3)] bg-[color:var(--hb-accent,#007AB3)]/5"
+                  : "border-input hover:border-[color:var(--hb-accent,#007AB3)]/50",
                 error && "border-destructive/50",
               )}
             >
               <Radio.Indicator className="hidden" />
-              {Icon && <Icon className={cn("size-6", isSelected ? "text-[#007AB3]" : "text-muted-foreground")} />}
+              {Icon && <Icon className={cn("size-6", isSelected ? "text-[color:var(--hb-accent,#007AB3)]" : "text-muted-foreground")} />}
               <span className="text-sm font-semibold text-foreground">{opt.title}</span>
               {opt.description && (
                 <span className="text-xs font-normal text-muted-foreground">{opt.description}</span>

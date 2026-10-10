@@ -9,7 +9,7 @@ import {
 } from "react-hook-form"
 import type { ReactNode } from "react"
 import { Label } from "../../primitives/label"
-import { ErrorMessage } from "../error-message"
+import { ErrorMessage, type ErrorMessageVariant } from "../error-message"
 import { cn } from "../../utils"
 
 // Cuándo se hace visible el error de validación de un campo -- no en cuanto el formulario monta
@@ -67,6 +67,9 @@ interface FieldProps<TFieldValues extends FieldValues> {
    * reales: `data-testid="email"` en el input, `data-testid="emailError"` en su mensaje). */
   "data-testid"?: string
   showErrorOn?: ShowErrorOn
+  /** Variant of this field's error message. Default: the `errorVariant` of the nearest
+   * `FieldDefaultsProvider`, else "box". */
+  errorVariant?: ErrorMessageVariant
   render: (
     field: ControllerRenderProps<TFieldValues, Path<TFieldValues>>,
     meta: FieldRenderMeta
@@ -82,6 +85,7 @@ export function Field<TFieldValues extends FieldValues>({
   wrapperClassName,
   "data-testid": dataTestId,
   showErrorOn = "change",
+  errorVariant,
   render,
 }: FieldProps<TFieldValues>): ReactNode {
   const { control, formState } = useFormContext<TFieldValues>()
@@ -111,7 +115,11 @@ export function Field<TFieldValues extends FieldValues>({
         <p className="text-xs text-muted-foreground">{description}</p>
       )}
       {shouldShowError && (
-        <ErrorMessage message={error?.message} data-testid={dataTestId ? `${dataTestId}Error` : undefined} />
+        <ErrorMessage
+          message={error?.message}
+          variant={errorVariant}
+          data-testid={dataTestId ? `${dataTestId}Error` : undefined}
+        />
       )}
     </div>
   )

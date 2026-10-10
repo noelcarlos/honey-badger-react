@@ -2,10 +2,14 @@
 
 import { createContext, useContext, type ReactNode } from "react"
 
+import type { ErrorMessageVariant } from "./components/error-message"
+
 export type FieldVariant = "underline" | "bordered"
 
 interface FieldDefaults {
   variant?: FieldVariant
+  /** Default `variant` of every `ErrorMessage` below the provider ("box" if absent). */
+  errorVariant?: ErrorMessageVariant
 }
 
 const FieldDefaultsContext = createContext<FieldDefaults>({})
@@ -22,9 +26,9 @@ interface FieldDefaultsProviderProps extends FieldDefaults {
 // este Provider deja fijar el default UNA VEZ, en la raiz de la app -- cualquier primitivo/`*Field`
 // que no reciba `variant` explicito usa este valor; el que SI lo pasa explicito sigue ganando
 // siempre (el contexto es solo el fallback, nunca pisa una prop real).
-export function FieldDefaultsProvider({ variant, children }: FieldDefaultsProviderProps) {
+export function FieldDefaultsProvider({ variant, errorVariant, children }: FieldDefaultsProviderProps) {
   return (
-    <FieldDefaultsContext.Provider value={{ variant }}>
+    <FieldDefaultsContext.Provider value={{ variant, errorVariant }}>
       {children}
     </FieldDefaultsContext.Provider>
   )
@@ -32,4 +36,8 @@ export function FieldDefaultsProvider({ variant, children }: FieldDefaultsProvid
 
 export function useFieldVariantDefault(): FieldVariant | undefined {
   return useContext(FieldDefaultsContext).variant
+}
+
+export function useErrorVariantDefault(): ErrorMessageVariant | undefined {
+  return useContext(FieldDefaultsContext).errorVariant
 }

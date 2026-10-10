@@ -2,27 +2,33 @@
 
 import { AlertTriangle } from "lucide-react"
 import { cn } from "../utils"
+import { useErrorVariantDefault } from "../field-defaults"
 
 export type ErrorMessageVariant = "box" | "plain"
 
 interface ErrorMessageProps {
   message?: string
   /**
-   * "box" (default): tinted box with border and padding.
+   * "box": tinted box with border and padding.
    * "plain": icon and text only, no box.
+   * When absent, the `errorVariant` of the nearest `FieldDefaultsProvider`, else "box".
    */
   variant?: ErrorMessageVariant
   className?: string
   "data-testid"?: string
 }
 
-export function ErrorMessage({ message, variant = "box", className, "data-testid": dataTestId }: ErrorMessageProps) {
+export function ErrorMessage({ message, variant, className, "data-testid": dataTestId }: ErrorMessageProps) {
+  const defaultVariant = useErrorVariantDefault()
   if (!message) return null
+  const resolvedVariant: ErrorMessageVariant = variant ?? defaultVariant ?? "box"
   return (
     <div
+      data-slot="error-message"
+      data-variant={resolvedVariant}
       data-testid={dataTestId}
       className={cn(
-        variant === "plain"
+        resolvedVariant === "plain"
           ? "flex items-center gap-1.5 text-sm text-destructive"
           : "flex items-center gap-2 rounded border border-destructive/30 bg-destructive/5 px-3 py-2.5 text-sm text-destructive",
         className

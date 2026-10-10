@@ -47,7 +47,7 @@ function SelectTrigger({
       data-size={size}
       className={cn(
         "flex w-full items-center justify-between gap-1.5",
-        "h-10 outline-none transition-colors duration-150 select-none",
+        "h-[var(--field-height,2.5rem)] outline-none transition-colors duration-150 select-none",
         "text-sm text-foreground whitespace-nowrap",
         "disabled:cursor-not-allowed disabled:opacity-40",
         "data-placeholder:font-normal data-placeholder:text-muted-foreground/50",
@@ -56,15 +56,15 @@ function SelectTrigger({
         resolvedVariant === "underline" && [
           "bg-transparent px-0 py-1 font-semibold text-base",
           "rounded-none border-0 border-b border-input",
-          "focus-visible:border-b-2 focus-visible:border-b-[#007AB3]",
-          "data-[state=open]:border-b-2 data-[state=open]:border-b-[#007AB3]",
+          "focus-visible:border-b-2 focus-visible:border-b-[color:var(--hb-accent,#007AB3)]",
+          "data-[state=open]:border-b-2 data-[state=open]:border-b-[color:var(--hb-accent,#007AB3)]",
           "aria-invalid:border-b-2 aria-invalid:border-b-destructive",
         ],
         resolvedVariant === "bordered" && [
           // Bug real reportado por un consumidor (mbigblue-web, selector de tema claro/oscuro):
           // ver el mismo comentario en input.tsx.
-          "bg-card px-3 py-2 text-base font-medium",
-          "border border-input rounded",
+          "bg-card px-3 py-2 text-[length:var(--field-font-size,1rem)] leading-6 font-[weight:var(--field-font-weight,500)]",
+          "border border-input rounded-[var(--field-radius,0.25rem)]",
           "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30",
           "data-[state=open]:border-ring data-[state=open]:ring-2 data-[state=open]:ring-ring/30",
           "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",

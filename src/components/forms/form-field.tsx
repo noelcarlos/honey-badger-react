@@ -3,7 +3,7 @@
 import * as React from "react"
 import { HelpCircle } from "lucide-react"
 import { Label } from "../../primitives/label"
-import { ErrorMessage } from "../error-message"
+import { ErrorMessage, type ErrorMessageVariant } from "../error-message"
 import { Tooltip } from "../../primitives/tooltip"
 import { cn } from "../../utils"
 
@@ -11,12 +11,15 @@ interface FormFieldProps {
   label: string
   hint?: React.ReactNode
   error?: string
+  /** Variant of the error message. Default: the `errorVariant` of the nearest
+   * `FieldDefaultsProvider`, else "box". */
+  errorVariant?: ErrorMessageVariant
   required?: boolean
   className?: string
   children: React.ReactNode
 }
 
-export function FormField({ label, hint, error, required, className, children }: FormFieldProps) {
+export function FormField({ label, hint, error, errorVariant, required, className, children }: FormFieldProps) {
   return (
     <div className={cn("flex flex-col gap-0.5", className)}>
       <div className="flex items-center gap-1">
@@ -30,7 +33,7 @@ export function FormField({ label, hint, error, required, className, children }:
         )}
       </div>
       {children}
-      <ErrorMessage message={error} />
+      <ErrorMessage message={error} variant={errorVariant} />
     </div>
   )
 }

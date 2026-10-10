@@ -20,7 +20,7 @@ export function Switch({ checked, onChange, size = "md", onClick }: SwitchProps)
       className={cn(
         "relative inline-flex shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent",
         "transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        checked ? "bg-[#1B7EBD]" : "bg-muted-foreground/30",
+        checked ? "bg-[color:var(--hb-switch-on,#1B7EBD)]" : "bg-muted-foreground/30",
         isSm ? "h-4 w-7" : "h-5 w-9",
       )}
     >

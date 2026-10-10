@@ -130,7 +130,7 @@ export function ComboboxField<TFieldValues extends FieldValues>({
               resolvedVariant === "underline" && [
                 "bg-transparent px-0 py-1 font-semibold text-base",
                 "border-0 border-b rounded-none",
-                "focus-visible:border-b-2 focus-visible:border-b-[#007AB3] focus-visible:ring-0",
+                "focus-visible:border-b-2 focus-visible:border-b-[color:var(--hb-accent,#007AB3)] focus-visible:ring-0",
                 shouldShowError ? "border-b-2 border-b-destructive" : "border-input",
               ],
               resolvedVariant === "bordered" && [
@@ -138,7 +138,7 @@ export function ComboboxField<TFieldValues extends FieldValues>({
                 // ver el mismo comentario en primitives/input.tsx.
                 "bg-card px-3 py-2 font-medium text-base",
                 "border rounded",
-                "focus-visible:border-[#1B5FAD] focus-visible:ring-2 focus-visible:ring-[#1B5FAD]/20",
+                "focus-visible:border-[color:var(--hb-focus,#1B5FAD)] focus-visible:ring-2 focus-visible:ring-[color:var(--hb-focus,#1B5FAD)]/20",
                 shouldShowError ? "border-destructive ring-2 ring-destructive/20" : "border-input",
               ],
             )}

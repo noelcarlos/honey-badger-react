@@ -40,9 +40,9 @@ export function SegmentedControl({ name, options }: SegmentedControlProps): Reac
               className={cn(
                 "flex-1 rounded-[2px] px-5 py-1.5 text-sm font-semibold uppercase tracking-[0.0625rem]",
                 "outline-none transition-all duration-200",
-                "focus-visible:ring-2 focus-visible:ring-[#007AB3]",
+                "focus-visible:ring-2 focus-visible:ring-[color:var(--hb-accent,#007AB3)]",
                 isSelected
-                  ? "bg-[#007AB3] text-white"
+                  ? "bg-[color:var(--hb-accent,#007AB3)] text-[color:var(--hb-accent-foreground,#fff)]"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >

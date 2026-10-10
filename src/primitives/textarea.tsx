@@ -24,14 +24,14 @@ function Textarea({ className, variant, ...props }: TextareaProps) {
         resolvedVariant === "underline" && [
           "px-0 py-1 font-semibold",
           "border-0 border-b border-input rounded-none",
-          "focus-visible:border-b-2 focus-visible:border-b-[#007AB3] focus-visible:ring-0",
+          "focus-visible:border-b-2 focus-visible:border-b-[color:var(--hb-accent,#007AB3)] focus-visible:ring-0",
           "aria-invalid:border-b-2 aria-invalid:border-b-destructive",
         ],
         resolvedVariant === "bordered" && [
-          "px-3 py-2 text-base font-medium",
+          "px-3 py-2 text-[length:var(--field-font-size,1rem)] leading-6 font-[weight:var(--field-font-weight,500)]",
           // Bug real reportado por un consumidor (mbigblue-web, selector de tema claro/oscuro):
           // ver el mismo comentario en input.tsx.
-          "border border-input rounded bg-card",
+          "border border-input rounded-[var(--field-radius,0.25rem)] bg-card",
           "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30",
           "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",
         ],

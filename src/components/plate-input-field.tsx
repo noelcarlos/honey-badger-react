@@ -40,7 +40,7 @@ export function PlateInputField({ name, label, isLoading, required, placeholder 
             "border-0 border-b rounded-none outline-none",
             "placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-muted-foreground/50",
             "transition-colors duration-150",
-            "focus-visible:border-b-2 focus-visible:border-b-[#007AB3] focus-visible:ring-0",
+            "focus-visible:border-b-2 focus-visible:border-b-[color:var(--hb-accent,#007AB3)] focus-visible:ring-0",
             "disabled:pointer-events-none disabled:opacity-40",
             error
               ? "border-b-2 border-b-destructive"
@@ -50,7 +50,7 @@ export function PlateInputField({ name, label, isLoading, required, placeholder 
         />
         {isLoading && (
           <span className="absolute right-0 flex size-5 items-center justify-center">
-            <span className="size-4 animate-spin rounded-full border-2 border-[#007AB3] border-t-transparent" />
+            <span className="size-4 animate-spin rounded-full border-2 border-[color:var(--hb-accent,#007AB3)] border-t-transparent" />
           </span>
         )}
       </div>

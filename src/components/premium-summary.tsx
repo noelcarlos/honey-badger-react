@@ -63,7 +63,7 @@ export function PremiumSummary({
         <div className="flex flex-col items-end">
           <span
             className={cn(
-              "text-2xl font-bold tabular-nums text-[#007AB3] transition-all duration-300",
+              "text-2xl font-bold tabular-nums text-[color:var(--hb-accent,#007AB3)] transition-all duration-300",
               loading && "animate-pulse opacity-50",
             )}
           >

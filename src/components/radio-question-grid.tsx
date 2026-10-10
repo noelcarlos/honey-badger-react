@@ -93,10 +93,10 @@ export function RadioQuestionGrid({
                       className={cn(
                         "pointer-events-none flex size-5 items-center justify-center rounded-full border-2 transition-colors duration-150",
                         isSelected
-                          ? "border-[#007AB3] bg-[#007AB3]"
+                          ? "border-[color:var(--hb-accent,#007AB3)] bg-[color:var(--hb-accent,#007AB3)]"
                           : unanswered
                             ? "border-destructive"
-                            : "border-input hover:border-[#007AB3]/60",
+                            : "border-input hover:border-[color:var(--hb-accent,#007AB3)]/60",
                       )}
                     >
                       {isSelected && <span className="size-2 rounded-full bg-white" />}
