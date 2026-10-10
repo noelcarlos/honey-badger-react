@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
 # Embebe el CODIGO FUENTE de honey-badger-react en un proyecto consumidor.
 #
-# Clona la libreria en una carpeta temporal, resuelve la release pedida, copia solo lo necesario
-# (src/, package.json, tsconfig.json) al destino y deja anotado de que commit y version viene en
-# <destino>/.embedded-from. No toca el node_modules del destino.
+# Clona la libreria en una carpeta temporal, resuelve la release pedida, copia SOLO src/ al destino
+# y deja anotado de que commit y version viene en <destino>/.embedded-from. No toca el node_modules
+# del destino.
+#
+# package.json y tsconfig.json son del CONSUMIDOR: un workspace que consume el codigo fuente (p. ej.
+# pnpm) necesita "private": true y un "exports" que apunte a ./src/index.ts, no al ./dist/ del paquete
+# publicado. Por eso el script NUNCA los sobreescribe: de un package.json existente solo actualiza el
+# campo "version" (el resto queda byte a byte igual), y solo crea un package.json minimo (modo codigo
+# fuente) o copia el tsconfig.json si el destino no tiene ninguno.
 #
 # Uso:
 #   scripts/embed.sh <destino> [version|latest|main|<sha>] [--dry-run] [--force]
@@ -132,13 +138,47 @@ echo "Embebiendo ${VERSION} (${SHORT}) en $DEST"
 [ -n "$CUR_VERSION" ] && echo "  antes: $CUR_VERSION (${CUR_SHA:0:7})"
 mkdir -p "$DEST"
 "${RSYNC[@]}" "$SRC/src/" "$DEST/src/"
-for f in package.json tsconfig.json; do
-  if [ "$DRY" -eq 1 ]; then
-    cmp -s "$SRC/$f" "$DEST/$f" 2>/dev/null || echo "  cambiaria: $f"
-  else
-    cp "$SRC/$f" "$DEST/$f"
+
+# --- package.json: del consumidor. Solo se actualiza "version"; si no existe, se crea uno minimo.
+if [ -f "$DEST/package.json" ]; then
+  OLD_PKG_V="$(sed -n 's/^[[:space:]]*"version":[[:space:]]*"\([^"]*\)".*/\1/p' "$DEST/package.json" | head -1)"
+  if [ -z "$OLD_PKG_V" ]; then
+    echo "  AVISO: $DEST/package.json no tiene campo \"version\"; no se toca" >&2
+  elif [ "$OLD_PKG_V" != "$VERSION" ]; then
+    if [ "$DRY" -eq 1 ]; then
+      echo "  cambiaria: package.json solo el campo version ($OLD_PKG_V -> $VERSION)"
+    else
+      # Se sustituye solo el primer "version" (conserva sangria, coma y el resto del fichero).
+      awk -v v="$VERSION" '!d && /^[[:space:]]*"version":[[:space:]]*"[^"]*"/ { sub(/"version":[[:space:]]*"[^"]*"/, "\"version\": \"" v "\""); d=1 } { print }' \
+        "$DEST/package.json" > "$TMP/pkg.json"
+      cat "$TMP/pkg.json" > "$DEST/package.json"
+    fi
   fi
-done
+else
+  if [ "$DRY" -eq 1 ]; then
+    echo "  crearia: package.json minimo en modo codigo fuente (el destino no tiene)"
+  else
+    node -e '
+      const fs = require("fs");
+      const lib = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+      const pkg = {
+        name: lib.name,
+        version: lib.version,
+        private: true,
+        description: "Codigo fuente embebido de honey-badger-react (scripts/embed.sh); no editar src/ a mano.",
+        exports: { ".": { import: "./src/index.ts", types: "./src/index.ts" } },
+        peerDependencies: lib.peerDependencies,
+      };
+      fs.writeFileSync(process.argv[2], JSON.stringify(pkg, null, 2) + "\n");
+    ' "$SRC/package.json" "$DEST/package.json"
+    echo "  creado package.json minimo en modo codigo fuente (revisalo: ahora es tuyo)"
+  fi
+fi
+
+# --- tsconfig.json: del consumidor. Solo se copia si no existe.
+if [ ! -f "$DEST/tsconfig.json" ]; then
+  if [ "$DRY" -eq 1 ]; then echo "  copiaria: tsconfig.json (el destino no tiene)"; else cp "$SRC/tsconfig.json" "$DEST/tsconfig.json"; fi
+fi
 
 if [ "$DRY" -eq 1 ]; then echo "(dry-run: no se escribio nada)"; exit 0; fi
 

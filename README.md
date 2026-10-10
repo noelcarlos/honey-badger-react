@@ -68,8 +68,15 @@ misma variable) antes de que este comando funcione.
 
 Si un consumidor necesita llevar el **código fuente** de la librería dentro de su repo en vez de
 instalar el paquete, `scripts/embed.sh` lo hace de forma reproducible: clona este repo en una carpeta
-temporal, resuelve una release, copia solo `src/`, `package.json` y `tsconfig.json` al destino (sin
-tocar su `node_modules`) y deja anotado de qué versión y commit viene en `<destino>/.embedded-from`.
+temporal, resuelve una release, copia **solo `src/`** al destino (sin tocar su `node_modules`) y deja
+anotado de qué versión y commit viene en `<destino>/.embedded-from`.
+
+**`package.json` y `tsconfig.json` son del consumidor.** Un workspace que consume el código fuente
+(p. ej. pnpm) necesita `"private": true` y un `exports` que apunte a `./src/index.ts`, no al `./dist/`
+del paquete publicado, además de sus propias dependencias; si el script se los pisara, ningún import
+de la librería resolvería. Por eso nunca los sobreescribe: de un `package.json` existente solo
+actualiza el campo `version` (el resto queda byte a byte igual), y únicamente si el destino no tiene
+ninguno crea uno mínimo en modo código fuente (y copia el `tsconfig.json`).
 
 ```bash
 # la ultima release publicada (por defecto)
