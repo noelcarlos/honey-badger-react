@@ -88,7 +88,13 @@ export function SelectField<TFieldValues extends FieldValues>({
               onChange?.(e.target.value)
             }}
           />
-          <SelectTrigger id={meta.id} variant={variant} className={className}>
+          <SelectTrigger
+            id={meta.id}
+            aria-invalid={meta["aria-invalid"]}
+            aria-describedby={meta["aria-describedby"]}
+            variant={variant}
+            className={className}
+          >
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
           <SelectContent>

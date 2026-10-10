@@ -19,7 +19,25 @@ interface FormFieldProps {
   children: React.ReactNode
 }
 
+const NATIVE_CONTROLS = new Set(["input", "select", "textarea"])
+
 export function FormField({ label, hint, error, errorVariant, required, className, children }: FormFieldProps) {
+  const errorId = `${React.useId()}-error`
+
+  // Con error, el unico hijo que sea un control (un componente o un <input>/<select>/<textarea>)
+  // recibe aria-invalid y aria-describedby, salvo que ya los defina el propio consumidor. Sin error,
+  // o con varios hijos / un contenedor (<div>...), se devuelve exactamente lo que se paso.
+  let control = children
+  if (error && React.isValidElement<Record<string, unknown>>(children)) {
+    const isControl = typeof children.type !== "string" || NATIVE_CONTROLS.has(children.type)
+    if (isControl) {
+      control = React.cloneElement(children, {
+        ...(children.props["aria-invalid"] === undefined && { "aria-invalid": true }),
+        ...(children.props["aria-describedby"] === undefined && { "aria-describedby": errorId }),
+      })
+    }
+  }
+
   return (
     <div className={cn("flex flex-col gap-0.5", className)}>
       <div className="flex items-center gap-1">
@@ -32,8 +50,8 @@ export function FormField({ label, hint, error, errorVariant, required, classNam
           </Tooltip>
         )}
       </div>
-      {children}
-      <ErrorMessage message={error} variant={errorVariant} />
+      {control}
+      <ErrorMessage id={errorId} message={error} variant={errorVariant} />
     </div>
   )
 }

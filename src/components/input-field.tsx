@@ -58,6 +58,8 @@ export function InputField<TFieldValues extends FieldValues>({
         <Input
           {...field}
           id={meta.id}
+          aria-invalid={meta["aria-invalid"]}
+          aria-describedby={meta["aria-describedby"]}
           onChange={(e) => {
             field.onChange(parse ? parse(e.target.value) : e.target.value)
             onChange?.(e.target.value)

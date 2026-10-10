@@ -50,6 +50,13 @@ interface FieldRenderMeta {
    * con nada, y `getByLabel(...)` (Playwright/Testing Library, busqueda por nombre accesible) no
    * encuentra el campo. Bug real encontrado migrando mbigblue-web (e2e de apartments.spec.js). */
   id: string
+  /** `true` while this field's error message is visible, else absent. Spread it on the control so
+   * the library's `aria-invalid:` styles (red border and ring) apply and assistive technology
+   * exposes the control as invalid. */
+  "aria-invalid"?: true
+  /** Id of the error message while it is visible, else of the description (if any). Spread it on
+   * the control so the message is read with the field. */
+  "aria-describedby"?: string
 }
 
 interface FieldProps<TFieldValues extends FieldValues> {
@@ -100,6 +107,12 @@ export function Field<TFieldValues extends FieldValues>({
     showErrorOn
   )
 
+  // Ids derivados de `name` (el mismo que ya lleva el control como `id`), asi son estables y unicos
+  // mientras lo sea el `name` del campo.
+  const errorId = `${name}-error`
+  const descriptionId = `${name}-description`
+  const describedBy = shouldShowError ? errorId : description ? descriptionId : undefined
+
   return (
     <div className={cn("flex flex-col gap-1.5", wrapperClassName ?? className)}>
       <Label
@@ -110,12 +123,18 @@ export function Field<TFieldValues extends FieldValues>({
       >
         {label}
       </Label>
-      {render(field, { "data-testid": dataTestId, id: name })}
+      {render(field, {
+        "data-testid": dataTestId,
+        id: name,
+        "aria-invalid": shouldShowError ? true : undefined,
+        "aria-describedby": describedBy,
+      })}
       {description && !shouldShowError && (
-        <p className="text-xs text-muted-foreground">{description}</p>
+        <p id={descriptionId} className="text-xs text-muted-foreground">{description}</p>
       )}
       {shouldShowError && (
         <ErrorMessage
+          id={errorId}
           message={error?.message}
           variant={errorVariant}
           data-testid={dataTestId ? `${dataTestId}Error` : undefined}

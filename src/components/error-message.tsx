@@ -15,15 +15,18 @@ interface ErrorMessageProps {
    */
   variant?: ErrorMessageVariant
   className?: string
+  /** DOM id of the message, so a control can point at it with `aria-describedby`. */
+  id?: string
   "data-testid"?: string
 }
 
-export function ErrorMessage({ message, variant, className, "data-testid": dataTestId }: ErrorMessageProps) {
+export function ErrorMessage({ message, variant, className, id, "data-testid": dataTestId }: ErrorMessageProps) {
   const defaultVariant = useErrorVariantDefault()
   if (!message) return null
   const resolvedVariant: ErrorMessageVariant = variant ?? defaultVariant ?? "box"
   return (
     <div
+      id={id}
       data-slot="error-message"
       data-variant={resolvedVariant}
       data-testid={dataTestId}
