@@ -51,8 +51,10 @@ export function StepIndicator({
                 <span
                   className={cn(
                     "flex size-8 items-center justify-center rounded-full border-2 text-xs font-semibold transition-colors duration-200",
-                    isCompleted && "border-[#007AB3] bg-[#007AB3] text-white",
-                    isCurrent && "border-[#007AB3] bg-background text-[#007AB3]",
+                    isCompleted &&
+                      "border-[color:var(--step-accent,#007AB3)] bg-[color:var(--step-accent,#007AB3)] text-[color:var(--step-accent-foreground,#fff)]",
+                    isCurrent &&
+                      "border-[color:var(--step-accent,#007AB3)] bg-background text-[color:var(--step-accent,#007AB3)]",
                     !isCompleted && !isCurrent && "border-input bg-background text-muted-foreground",
                   )}
                 >
@@ -61,7 +63,7 @@ export function StepIndicator({
                 <span
                   className={cn(
                     "hidden text-xs font-medium sm:block whitespace-nowrap",
-                    isCurrent && "text-[#007AB3]",
+                    isCurrent && "text-[color:var(--step-accent,#007AB3)]",
                     isCompleted && "text-foreground",
                     !isCompleted && !isCurrent && "text-muted-foreground",
                   )}
@@ -76,7 +78,7 @@ export function StepIndicator({
                   aria-hidden="true"
                   className={cn(
                     "mx-2 mb-5 h-0.5 flex-1 transition-colors duration-300",
-                    i < currentStep ? "bg-[#007AB3]" : "bg-input",
+                    i < currentStep ? "bg-[color:var(--step-accent,#007AB3)]" : "bg-input",
                   )}
                 />
               )}
