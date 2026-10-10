@@ -63,3 +63,25 @@ NODE_AUTH_TOKEN=$(gh auth token) yarn install
 Si `gh auth status` no muestra los scopes `read:packages`/`write:packages`, hace falta
 `gh auth refresh -s read:packages` una vez (o un PAT clásico con `read:packages`, puesto en la
 misma variable) antes de que este comando funcione.
+
+## Embeber el código fuente en un proyecto (alternativa a instalar el paquete)
+
+Si un consumidor necesita llevar el **código fuente** de la librería dentro de su repo en vez de
+instalar el paquete, `scripts/embed.sh` lo hace de forma reproducible: clona este repo en una carpeta
+temporal, resuelve una release, copia solo `src/`, `package.json` y `tsconfig.json` al destino (sin
+tocar su `node_modules`) y deja anotado de qué versión y commit viene en `<destino>/.embedded-from`.
+
+```bash
+# la ultima release publicada (por defecto)
+scripts/embed.sh ../zen-assure/shared/frontend/honey-badger-react
+# una version concreta, o la punta de main, o un sha
+scripts/embed.sh ../zen-assure/shared/frontend/honey-badger-react 0.8.1
+# ver que cambiaria sin escribir nada
+scripts/embed.sh ../zen-assure/shared/frontend/honey-badger-react --dry-run
+# ¿esta desfasada la copia? (sale con 1 si hay una release mas nueva)
+scripts/embed.sh --check ../zen-assure/shared/frontend/honey-badger-react
+```
+
+La copia embebida **no se edita a mano**: si hace falta un cambio, se hace aquí, se publica y se
+vuelve a ejecutar el script. Si alguien la edita, el script lo detecta y se niega a pisarla sin
+`--force`; una carpeta que no tenga `.embedded-from` también exige `--force` la primera vez.
