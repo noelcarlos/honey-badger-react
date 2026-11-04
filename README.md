@@ -10,6 +10,7 @@ publicado en GitHub Packages bajo `@noelcarlos`.
 ```bash
 yarn install
 yarn build   # dist/ (esm + cjs + .d.ts) via tsup
+yarn test    # vitest + testing-library (jsdom)
 ```
 
 ## Consumo local sin publicar (equivalente a `mvn install` de nclab)
@@ -24,6 +25,51 @@ yarn build && yarn pack
 # en el repo consumidor
 yarn add /ruta/a/honey-badger-react/noelcarlos-honey-badger-react-v0.1.0.tgz
 ```
+
+## DateInput / DateField and TimeInput / TimeField
+
+Date and time controls with a typed entry plus a popup (calendar / list of times), built on Base UI
+Popover. English only, keyboard operable, tokens only (`bg-popover`, `border-border`, `ring-ring`...).
+They work standalone (no `FormProvider` needed); `DateField` / `TimeField` are the react-hook-form
+wrappers (label, description and error, with `aria-invalid` / `aria-describedby` on the control).
+
+**Fixed formats (locale independent, never the browser's):**
+
+- Date value: ISO `yyyy-mm-dd` or `null`. Display and typed format: `dd MMM yyyy` with English month
+  names, e.g. `10 Oct 2026`. Typing the ISO form (`2026-10-10`) or `10 october 2026` is accepted and
+  reformatted on commit. No time zone is involved: the value is a calendar day, never a `Date`.
+- Time value: `HH:mm`, 24 h, or `null`. Typing `H:mm` or `HHmm` is accepted and normalized.
+
+The typed text is committed on blur and on Enter. Invalid text (or a date outside `min`/`max`, or a
+time off the `minuteStep` grid) emits `null` and sets `aria-invalid`. The calendar starts on Monday;
+keys: arrows move by day/week, Home/End go to the week start/end, PageUp/PageDown change month
+(Shift: year), Enter selects, Escape closes. ArrowDown in the text input opens the popup.
+
+```tsx
+import { DateInput, DateField, TimeInput, TimeField } from "@noelcarlos/honey-badger-react"
+
+// Standalone (controlled): an ISO date, e.g. a list filter
+<DateInput
+  aria-label="Started from"
+  value={from}                 // string | null, "2026-10-10"
+  onChange={setFrom}           // (value: string | null) => void
+  min="2026-01-01"
+  max="2026-12-31"
+  variant="bordered"           // "underline" (default) | "bordered"
+/>
+
+<TimeInput aria-label="At" value={at} onChange={setAt} minuteStep={15} />  // "09:45"
+
+// Inside a react-hook-form <FormProvider>
+<DateField name="runOn" label="Run on" required min="2026-01-01" />
+<TimeField name="runAt" label="Run at" minuteStep={5} />
+```
+
+Props (`DateInput`): `value`, `defaultValue`, `onChange`, `min`, `max`, `variant`, `disabled`,
+`placeholder` (default `dd Mon yyyy`), `className`, plus any `<input>` prop (`id`, `name`, `aria-*`,
+`data-*`, `onBlur`, `ref`...). `TimeInput`: the same, with `minuteStep` (1-1440, default 1) instead of
+`min`/`max`; placeholder `HH:mm`. The `*Field` wrappers take `name`, `label`, `description`,
+`required`, `showErrorOn`, `wrapperClassName`, `data-testid`, `onChange` and the props above.
 
 ## Publicar en GitHub Packages
 
